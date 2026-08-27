@@ -21,6 +21,12 @@ document.addEventListener('DOMContentLoaded', function () {
             .replace(/[\u0300-\u036f]/g, '');
     }
 
+    function actualizarBloqueoPagina() {
+        var hayDialogo = document.querySelector('.gi-front-modal.gi-front-modal-open, .gi-visor.gi-visor-abierto');
+        document.documentElement.classList.toggle('gi-front-bloqueado', Boolean(hayDialogo));
+        document.body.classList.toggle('gi-front-bloqueado', Boolean(hayDialogo));
+    }
+
     /* =========================================================
        MODALES DE SUBDIRECCIÓN
        ========================================================= */
@@ -46,14 +52,13 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         modal.classList.add('gi-front-modal-open');
         modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
+        actualizarBloqueoPagina();
     }
 
     function cerrarModal(modal) {
         if (!modal) { return; }
         modal.classList.remove('gi-front-modal-open');
         modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
 
         // Devolver el modal a su ubicación original (si se movió al body al abrir).
         if (modal._giAncla && modal._giAncla.parentNode) {
@@ -61,6 +66,8 @@ document.addEventListener('DOMContentLoaded', function () {
             modal._giAncla.parentNode.removeChild(modal._giAncla);
             modal._giAncla = null;
         }
+
+        actualizarBloqueoPagina();
 
         // Dejar el modal en su estado inicial para la próxima vez que se abra:
         // los tipos desplegados se cierran, y cualquier formulario o editor que
@@ -88,6 +95,26 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('click', function (evento) {
         // Ignorar clics ajenos al gestor.
         if (!evento.target.closest('.gi-front, .gi-front-modal')) { return; }
+
+        // Una descarga no debe navegar la pestaña del portal. Algunos temas,
+        // proxies y navegadores ignoran el atributo `download` cuando la URL
+        // pasa por WordPress; esa navegación reemplazaba la pantalla y, si la
+        // cookie tardaba en llegar, mostraba incluso la puerta de inicio de
+        // sesión. Un iframe dedicado conserva la ventana y la sesión visibles.
+        var enlaceDescarga = evento.target.closest('a[download]');
+        if (enlaceDescarga && enlaceDescarga.getAttribute('href') !== '#') {
+            evento.preventDefault();
+            var marcoDescarga = document.getElementById('gi-front-descarga-oculta');
+            if (!marcoDescarga) {
+                marcoDescarga = document.createElement('iframe');
+                marcoDescarga.id = 'gi-front-descarga-oculta';
+                marcoDescarga.title = 'Descarga de documento';
+                marcoDescarga.hidden = true;
+                document.body.appendChild(marcoDescarga);
+            }
+            marcoDescarga.src = enlaceDescarga.href;
+            return;
+        }
 
         // Abrir modal desde la card de subdirección
         var abrir = evento.target.closest('.gi-front-abrir');
@@ -248,9 +275,7 @@ document.addEventListener('DOMContentLoaded', function () {
         visor.classList.remove('gi-visor-abierto');
         visor.setAttribute('aria-hidden', 'true');
         if (iframe) { iframe.src = 'about:blank'; }
-        if (!document.querySelector('.gi-front-modal.gi-front-modal-open')) {
-            document.body.style.overflow = '';
-        }
+        actualizarBloqueoPagina();
     }
 
     function abrirVisor(url, titulo, codigo) {
@@ -276,7 +301,7 @@ document.addEventListener('DOMContentLoaded', function () {
         iframe.src = url;
         visor.classList.add('gi-visor-abierto');
         visor.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
+        actualizarBloqueoPagina();
 
         // Red de seguridad: si el navegador no dispara "load" (pasa con
         // algunos visores de PDF integrados), quitar el aviso igualmente.
