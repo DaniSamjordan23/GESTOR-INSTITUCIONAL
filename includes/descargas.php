@@ -36,13 +36,18 @@ function gi_url_entrega($documento_id, $modo = 'descargar') {
     }
     $modo = ($modo === 'ver') ? 'ver' : 'descargar';
 
-    return add_query_arg(
+    $url = add_query_arg(
         array(
             'gi_documento' => $documento_id,
             'gi_modo'      => $modo,
         ),
         home_url('/')
     );
+
+    // Un enlace relativo conserva siempre el mismo host con el que el usuario
+    // abrió el portal (por ejemplo, con o sin www). Esto evita perder la cookie
+    // de sesión por una discrepancia entre home_url y la URL visible.
+    return wp_make_link_relative($url);
 }
 
 /**

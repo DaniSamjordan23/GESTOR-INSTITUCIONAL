@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var portal = document.getElementById('gi-front');
     if (!portal) { return; }
+    var esPortalSuscriptor = Boolean(portal.closest('[data-gi-suscriptor]'));
 
     function normalizar(texto) {
         return (texto || '')
@@ -33,6 +34,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function abrirModal(modal) {
         if (!modal) { return; }
+        if (esPortalSuscriptor) {
+            modal.classList.add('gi-front-modal-suscriptor');
+        }
         // Algunos temas aplican "transform" a contenedores (incluido a veces el
         // propio body), lo que rompe position:fixed y hace que el modal se
         // desplace con el scroll. Para blindarlo, se mueve a un contenedor
@@ -96,23 +100,40 @@ document.addEventListener('DOMContentLoaded', function () {
         // Ignorar clics ajenos al gestor.
         if (!evento.target.closest('.gi-front, .gi-front-modal')) { return; }
 
-        // Una descarga no debe navegar la pestaña del portal. Algunos temas,
-        // proxies y navegadores ignoran el atributo `download` cuando la URL
-        // pasa por WordPress; esa navegación reemplazaba la pantalla y, si la
-        // cookie tardaba en llegar, mostraba incluso la puerta de inicio de
-        // sesión. Un iframe dedicado conserva la ventana y la sesión visibles.
+        // En el portal del suscriptor la descarga se resuelve como Blob. Así
+        // nunca se navega esta pestaña (algunos navegadores ignoran `download`
+        // en URLs servidas por PHP) y las cookies de sesión se envían de forma
+        // explícita en la petición.
         var enlaceDescarga = evento.target.closest('a[download]');
-        if (enlaceDescarga && enlaceDescarga.getAttribute('href') !== '#') {
+        if (esPortalSuscriptor && enlaceDescarga && enlaceDescarga.getAttribute('href') !== '#') {
             evento.preventDefault();
-            var marcoDescarga = document.getElementById('gi-front-descarga-oculta');
-            if (!marcoDescarga) {
-                marcoDescarga = document.createElement('iframe');
-                marcoDescarga.id = 'gi-front-descarga-oculta';
-                marcoDescarga.title = 'Descarga de documento';
-                marcoDescarga.hidden = true;
-                document.body.appendChild(marcoDescarga);
-            }
-            marcoDescarga.src = enlaceDescarga.href;
+            enlaceDescarga.setAttribute('aria-busy', 'true');
+            fetch(enlaceDescarga.href, { credentials: 'same-origin' })
+                .then(function (respuesta) {
+                    var tipo = respuesta.headers.get('content-type') || '';
+                    if (!respuesta.ok || tipo.indexOf('text/html') !== -1) {
+                        throw new Error('No se pudo validar la sesión de descarga.');
+                    }
+                    return respuesta.blob().then(function (archivo) {
+                        return { archivo: archivo, disposicion: respuesta.headers.get('content-disposition') || '' };
+                    });
+                })
+                .then(function (resultado) {
+                    var coincidencia = resultado.disposicion.match(/filename\*=UTF-8''([^;]+)/i);
+                    var nombre = coincidencia ? decodeURIComponent(coincidencia[1]) : 'documento';
+                    var urlTemporal = URL.createObjectURL(resultado.archivo);
+                    var guardar = document.createElement('a');
+                    guardar.href = urlTemporal;
+                    guardar.download = nombre;
+                    document.body.appendChild(guardar);
+                    guardar.click();
+                    guardar.remove();
+                    setTimeout(function () { URL.revokeObjectURL(urlTemporal); }, 1000);
+                })
+                .catch(function () {
+                    window.alert('No fue posible descargar el documento. Actualice la página e inténtelo nuevamente.');
+                })
+                .then(function () { enlaceDescarga.removeAttribute('aria-busy'); });
             return;
         }
 
@@ -245,6 +266,19 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
     });
+
+    // Algunos temas capturan la rueda en sus contenedores principales. En el
+    // modal del suscriptor dirigimos expresamente la rueda al cuerpo visible;
+    // el admin y el portal del colaborador no pasan por este manejador.
+    document.addEventListener('wheel', function (evento) {
+        if (!esPortalSuscriptor) { return; }
+        var modal = evento.target.closest('.gi-front-modal-suscriptor.gi-front-modal-open');
+        if (!modal) { return; }
+        var cuerpo = modal.querySelector('.gi-front-modal-body');
+        if (!cuerpo || cuerpo.scrollHeight <= cuerpo.clientHeight) { return; }
+        cuerpo.scrollTop += evento.deltaY;
+        evento.preventDefault();
+    }, { passive: false });
 
     // Clic en el fondo del modal para cerrarlo
     Array.prototype.forEach.call(document.querySelectorAll('.gi-front-modal'), function (modal) {
