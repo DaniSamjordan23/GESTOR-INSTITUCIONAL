@@ -788,7 +788,7 @@ body.gi-front-bloqueado { overflow: hidden !important; overscroll-behavior: none
    VISOR DE PDF (rediseño profesional)
    ========================================================= */
 .gi-visor {
-  position: fixed; inset: 0; z-index: 160000;
+  position: fixed; inset: 0; z-index: 2147483500;
   display: none; align-items: center; justify-content: center;
   padding: 24px; background: rgba(11, 18, 38, .78);
 }

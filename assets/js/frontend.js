@@ -274,6 +274,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // El admin y el portal del colaborador no pasan por este manejador.
     window.addEventListener('wheel', function (evento) {
         if (!esPortalSuscriptor) { return; }
+        if (document.querySelector('.gi-visor.gi-visor-abierto')) { return; }
         var modal = document.querySelector('.gi-front-modal-suscriptor.gi-front-modal-open');
         if (!modal) { return; }
         var cuerpo = modal.querySelector('.gi-front-modal-body');
@@ -319,11 +320,34 @@ document.addEventListener('DOMContentLoaded', function () {
         visor.classList.remove('gi-visor-abierto');
         visor.setAttribute('aria-hidden', 'true');
         if (iframe) { iframe.src = 'about:blank'; }
+
+        // Volver a colocar el visor en su sitio original al cerrarlo.
+        if (visor._giAnclaVisor && visor._giAnclaVisor.parentNode) {
+            visor._giAnclaVisor.parentNode.insertBefore(visor, visor._giAnclaVisor);
+            visor._giAnclaVisor.parentNode.removeChild(visor._giAnclaVisor);
+            visor._giAnclaVisor = null;
+        }
         actualizarBloqueoPagina();
     }
 
     function abrirVisor(url, titulo, codigo) {
         if (!visor || !iframe) { return; }
+
+        // El modal de subdirección se cuelga directamente de <html> para
+        // escapar de los contextos de apilamiento del tema. El visor debe vivir
+        // en esa misma capa; de lo contrario, aunque tenga z-index, queda detrás
+        // del modal por pertenecer a un contexto inferior.
+        if (!visor._giAnclaVisor) {
+            visor._giAnclaVisor = document.createComment('gi-visor-ancla');
+            visor.parentNode.insertBefore(visor._giAnclaVisor, visor);
+            var capaVisor = document.getElementById('gi-capa-modales');
+            if (!capaVisor) {
+                capaVisor = document.createElement('div');
+                capaVisor.id = 'gi-capa-modales';
+                document.documentElement.appendChild(capaVisor);
+            }
+            capaVisor.appendChild(visor);
+        }
 
         if (visorTitulo) { visorTitulo.textContent = titulo || 'Documento'; }
         if (visorCodigo) {
