@@ -267,18 +267,28 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Algunos temas capturan la rueda en sus contenedores principales. En el
-    // modal del suscriptor dirigimos expresamente la rueda al cuerpo visible;
-    // el admin y el portal del colaborador no pasan por este manejador.
-    document.addEventListener('wheel', function (evento) {
+    // Algunos temas capturan la rueda antes de que llegue a `document`. Por eso
+    // escuchamos en window durante la fase de captura: mientras este modal esté
+    // abierto, la rueda desplaza su contenido aunque el puntero esté sobre la
+    // cabecera, el pie, una tarjeta o el fondo oscuro. Nunca pasa a la página.
+    // El admin y el portal del colaborador no pasan por este manejador.
+    window.addEventListener('wheel', function (evento) {
         if (!esPortalSuscriptor) { return; }
-        var modal = evento.target.closest('.gi-front-modal-suscriptor.gi-front-modal-open');
+        var modal = document.querySelector('.gi-front-modal-suscriptor.gi-front-modal-open');
         if (!modal) { return; }
         var cuerpo = modal.querySelector('.gi-front-modal-body');
-        if (!cuerpo || cuerpo.scrollHeight <= cuerpo.clientHeight) { return; }
-        cuerpo.scrollTop += evento.deltaY;
+        if (!cuerpo) { return; }
+
+        var desplazamiento = evento.deltaY;
+        if (evento.deltaMode === 1) { desplazamiento *= 16; }
+        if (evento.deltaMode === 2) { desplazamiento *= cuerpo.clientHeight; }
+        cuerpo.scrollTop += desplazamiento;
+
+        // También se bloquea en los extremos del scroll. De lo contrario, al
+        // llegar arriba o abajo el navegador encadena el gesto con la página.
         evento.preventDefault();
-    }, { passive: false });
+        evento.stopPropagation();
+    }, { capture: true, passive: false });
 
     // Clic en el fondo del modal para cerrarlo
     Array.prototype.forEach.call(document.querySelectorAll('.gi-front-modal'), function (modal) {
