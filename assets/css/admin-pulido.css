@@ -1,0 +1,1408 @@
+/* =========================================================
+   PULIDO GENERAL (todas las pestañas) - paleta azul
+   ========================================================= */
+.gi-admin-page { --gd-azul: #243771; --gd-azul-osc: #243771; --gd-azul-claro: #C4E7FB; --gd-borde: #C4E7FB; --gd-gris: #878787; --gd-gris-claro: #f7fcff; --gd-texto: #243771; }
+
+/* Resaltado del término buscado */
+.gi-admin-page .gi-mark {
+  background: #FBB91C !important;
+  color: #6b3f00 !important;
+  border-radius: 3px !important;
+  padding: 0 2px !important;
+}
+
+/* Tarjetas */
+.gi-admin-page .gi-card {
+  border: 1px solid var(--gd-borde) !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 10px rgba(16, 24, 40, 0.04) !important;
+  padding: 22px !important;
+  margin-bottom: 18px !important;
+}
+.gi-admin-page .gi-card h2 { color: var(--gd-azul-osc) !important; margin-top: 0 !important; }
+
+/* Navegación de pestañas */
+.gi-admin-page .gi-tabs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  border-bottom: 2px solid var(--gd-borde) !important;
+  margin-bottom: 20px !important;
+}
+.gi-admin-page .gi-tabs .gi-tab-boton,
+.gi-admin-page .gi-tabs button {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--gd-gris) !important;
+  font-weight: 600 !important;
+  padding: 10px 16px !important;
+  border-radius: 8px 8px 0 0 !important;
+  cursor: pointer !important;
+  border-bottom: 3px solid transparent !important;
+  margin-bottom: -2px !important;
+}
+.gi-admin-page .gi-tabs .gi-tab-boton:hover,
+.gi-admin-page .gi-tabs button:hover { background: #f3f6fc !important; color: var(--gd-azul-osc) !important; }
+.gi-admin-page .gi-tabs .gi-tab-activa,
+.gi-admin-page .gi-tabs button.gi-tab-activa {
+  color: var(--gd-azul) !important;
+  border-bottom-color: var(--gd-azul) !important;
+  background: #f5f8ff !important;
+}
+
+/* Campos de formulario */
+.gi-admin-page input[type="text"],
+.gi-admin-page input[type="search"],
+.gi-admin-page input[type="number"],
+.gi-admin-page select,
+.gi-admin-page textarea {
+  border-radius: 8px !important;
+  border: 1px solid #cfd6e4 !important;
+}
+.gi-admin-page input[type="text"]:focus,
+.gi-admin-page input[type="search"]:focus,
+.gi-admin-page select:focus,
+.gi-admin-page textarea:focus {
+  border-color: var(--gd-azul) !important;
+  box-shadow: 0 0 0 3px rgba(36, 55, 113, 0.16) !important;
+  outline: none !important;
+}
+
+/* Botones */
+.gi-admin-page .button { border-radius: 8px !important; }
+.gi-admin-page .button-primary {
+  background: var(--gd-azul) !important;
+  border-color: var(--gd-azul) !important;
+  box-shadow: none !important;
+}
+.gi-admin-page .button-primary:hover { background: var(--gd-azul-osc) !important; border-color: var(--gd-azul-osc) !important; }
+.gi-admin-page .gi-btn-eliminar { color: #b42318 !important; border-color: #f0c4bf !important; background: #fff !important; }
+.gi-admin-page .gi-btn-eliminar:hover { background: #fef3f2 !important; }
+
+/* Tablas */
+.gi-admin-page table.widefat,
+.gi-admin-page table.form-table { border-radius: 10px !important; overflow: hidden !important; }
+.gi-admin-page table.widefat thead th {
+  background: #f4f6fb !important;
+  color: var(--gd-azul-osc) !important;
+  font-weight: 700 !important;
+}
+.gi-admin-page table.widefat tbody tr:hover { background: #f7f9ff !important; }
+
+
+/* =========================================================
+   PESTAÑAS BASE (CATEGORÍAS / SUBCATEGORÍAS / TIPOS)
+   Opción 1: panel profesional con paleta del usuario
+   ========================================================= */
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) {
+  --gd-panel-suave: #f7f9fc;
+  --gd-panel-azul-suave: #eefaff;
+  --gd-panel-borde: #C4E7FB;
+  --gd-panel-texto: #243771;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card {
+  position: relative !important;
+  overflow: hidden !important;
+  border: 1px solid var(--gd-panel-borde) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%) !important;
+  box-shadow: 0 14px 34px rgba(16, 24, 40, 0.07) !important;
+  padding: 24px 26px !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--gd-azul) 0%, var(--gd-azul-claro) 64%, rgba(36, 55, 113, 0.18) 100%);
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card h2 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 2px 0 18px !important;
+  color: var(--gd-azul-osc) !important;
+  font-size: 22px !important;
+  font-weight: 850 !important;
+  line-height: 1.2 !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card h2::before {
+  content: "";
+  width: 10px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--gd-azul);
+  box-shadow: 0 0 0 6px rgba(36, 55, 113, 0.09);
+  flex: 0 0 auto;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) .gi-modo-edicion {
+  border: 1px solid rgba(36, 55, 113, 0.20) !important;
+  border-radius: 12px !important;
+  background: var(--gd-panel-azul-suave) !important;
+  color: var(--gd-panel-texto) !important;
+  padding: 12px 14px !important;
+  margin-bottom: 16px !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table {
+  width: 100% !important;
+  border: 1px solid #e4e7ec !important;
+  border-radius: 14px !important;
+  background: var(--gd-panel-suave) !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  padding: 10px 14px !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table th {
+  width: 230px !important;
+  color: #878787 !important;
+  font-weight: 800 !important;
+  padding: 16px 10px 12px 0 !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table td {
+  padding: 12px 0 !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table input[type="text"],
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table select,
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table textarea {
+  width: min(100%, 560px) !important;
+  min-height: 42px !important;
+  border-color: #cfd6e4 !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03) !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table textarea {
+  min-height: 108px !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) .description {
+  color: var(--gd-gris) !important;
+  line-height: 1.5 !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) p > .button,
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) .gi-acciones .button {
+  min-height: 34px !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.widefat {
+  border: 1px solid var(--gd-panel-borde) !important;
+  border-radius: 16px !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  overflow: hidden !important;
+  box-shadow: 0 8px 22px rgba(16, 24, 40, 0.05) !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.widefat thead th {
+  background: var(--gd-panel-azul-suave) !important;
+  color: var(--gd-azul-osc) !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  letter-spacing: 0.035em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid #dbe6f8 !important;
+  padding: 13px 12px !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.widefat tbody td {
+  color: var(--gd-panel-texto) !important;
+  vertical-align: middle !important;
+  padding: 13px 12px !important;
+  border-bottom: 1px solid #edf0f5 !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.widefat tbody tr:hover td {
+  background: #f6f9ff !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) .gi-acciones {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+.gi-admin-page #gi-tab-categorias .gi-acciones form {
+  margin: 0 !important;
+}
+
+.gi-admin-page #gi-tab-categorias .gi-acciones .button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 96px !important;
+  min-width: 96px !important;
+  min-height: 44px !important;
+  padding: 6px 12px !important;
+}
+
+@media (max-width: 782px) {
+  .gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card {
+    padding: 22px 18px !important;
+  }
+
+  .gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table {
+    padding: 8px 12px !important;
+  }
+
+  .gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table th {
+    width: auto !important;
+    padding-bottom: 4px !important;
+  }
+}
+
+/* =========================================================
+   PESTAÑAS BASE - PRUEBA OPCIÓN 2
+   Formulario destacado + listado tipo dashboard, con azul claro
+   ========================================================= */
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) {
+  --gd-op2-azul: #243771;
+  --gd-op2-azul-claro: #C4E7FB;
+  --gd-op2-tinta: #243771;
+  --gd-op2-borde: #C4E7FB;
+  --gd-op2-fondo: #f7fcff;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card {
+  border-color: var(--gd-op2-borde) !important;
+  background: #ffffff !important;
+  box-shadow: 0 12px 28px rgba(16, 24, 40, 0.06) !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card::before {
+  height: 0 !important;
+  background: transparent !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card:first-of-type {
+  background:
+    linear-gradient(135deg, rgba(36, 55, 113, 0.10) 0%, rgba(196, 231, 251, 0.045) 42%, #ffffff 78%) !important;
+  border-top: 4px solid var(--gd-op2-azul) !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card:nth-of-type(2) {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%) !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card h2 {
+  color: var(--gd-op2-tinta) !important;
+  font-size: 23px !important;
+  letter-spacing: -0.015em !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card h2::before {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 12px !important;
+  background:
+    linear-gradient(135deg, var(--gd-op2-azul) 0%, var(--gd-op2-azul-claro) 100%) !important;
+  box-shadow: 0 10px 20px rgba(36, 55, 113, 0.18) !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card:first-of-type h2::after {
+  content: "Formulario";
+  margin-left: auto;
+  padding: 5px 10px;
+  border: 1px solid rgba(36, 55, 113, 0.18);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--gd-op2-azul);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card:nth-of-type(2) h2::after {
+  content: "Listado";
+  margin-left: auto;
+  padding: 5px 10px;
+  border: 1px solid rgba(36, 55, 113, 0.16);
+  border-radius: 999px;
+  background: #eefaff;
+  color: var(--gd-op2-azul);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table {
+  border-color: rgba(36, 55, 113, 0.12) !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 8px 22px rgba(16, 24, 40, 0.04) !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table tr + tr th,
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table tr + tr td {
+  border-top: 1px solid rgba(215, 219, 227, 0.70) !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table th {
+  color: #878787 !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table input[type="text"],
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table select,
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table textarea {
+  border-color: #c8d2e2 !important;
+  background: #ffffff !important;
+  box-shadow: 0 5px 14px rgba(16, 24, 40, 0.04) !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table input[type="text"]:focus,
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table select:focus,
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.form-table textarea:focus {
+  border-color: var(--gd-op2-azul) !important;
+  box-shadow: 0 0 0 3px rgba(36, 55, 113, 0.14), 0 8px 18px rgba(16, 24, 40, 0.06) !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.widefat {
+  border: 0 !important;
+  border-radius: 18px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.widefat thead th {
+  background: #f0f6ff !important;
+  color: #878787 !important;
+  border-bottom: 1px solid #dbe6f8 !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.widefat tbody tr {
+  background: #ffffff !important;
+  box-shadow: 0 1px 0 #edf0f5 !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.widefat tbody td:first-child {
+  color: var(--gd-op2-azul) !important;
+  font-weight: 850 !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) table.widefat tbody tr:hover td {
+  background: #f8fbff !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) .gi-acciones .button:not(.gi-btn-eliminar) {
+  border-color: rgba(36, 55, 113, 0.24) !important;
+  background: #eefaff !important;
+  color: var(--gd-op2-azul) !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) .gi-acciones .button:not(.gi-btn-eliminar):hover {
+  border-color: rgba(36, 55, 113, 0.36) !important;
+  background: #e4efff !important;
+}
+
+@media (max-width: 782px) {
+  .gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) > .gi-card h2::after {
+    display: none !important;
+  }
+}
+
+/* Edición opcional de subcategorías desde la pestaña Categorías */
+.gi-admin-page #gi-tab-categorias .gi-editar-subcategorias-inline {
+  margin-top: 22px !important;
+  padding-top: 20px !important;
+  border-top: 1px solid rgba(215, 219, 227, 0.85) !important;
+}
+
+.gi-admin-page #gi-tab-categorias .gi-editar-subcategorias-inline h3 {
+  margin: 0 0 6px !important;
+  color: #243771 !important;
+  font-size: 18px !important;
+  font-weight: 850 !important;
+}
+
+.gi-admin-page #gi-tab-categorias .gi-subcategorias-inline-lista {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin-top: 14px !important;
+  max-width: 1200px !important;
+}
+
+.gi-admin-page #gi-tab-categorias .gi-subcategoria-inline-form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+  padding: 16px !important;
+  border: 1px solid rgba(36, 55, 113, 0.14) !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  box-shadow: 0 8px 22px rgba(16, 24, 40, 0.045) !important;
+}
+
+.gi-admin-page #gi-tab-categorias .gi-subcategoria-inline-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+
+.gi-admin-page #gi-tab-categorias .gi-subcategoria-inline-head strong {
+  color: #243771 !important;
+  font-size: 15px !important;
+}
+
+.gi-admin-page #gi-tab-categorias .gi-subcategoria-inline-head span {
+  padding: 4px 9px !important;
+  border: 1px solid rgba(36, 55, 113, 0.16) !important;
+  border-radius: 999px !important;
+  background: #eefaff !important;
+  color: #243771 !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
+
+.gi-admin-page #gi-tab-categorias .gi-subcategoria-inline-form label {
+  color: #878787 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+
+.gi-admin-page #gi-tab-categorias .gi-subcategoria-inline-form input[type="text"],
+.gi-admin-page #gi-tab-categorias .gi-subcategoria-inline-form textarea {
+  width: 100% !important;
+  border-color: #c8d2e2 !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+}
+
+.gi-admin-page #gi-tab-categorias .gi-subcategoria-inline-form .button {
+  align-self: flex-start !important;
+  border-color: rgba(36, 55, 113, 0.24) !important;
+  background: #eefaff !important;
+  color: #243771 !important;
+  font-weight: 800 !important;
+}
+
+.gi-admin-page #gi-tab-categorias .gi-vacio-inline {
+  margin: 14px 0 0 !important;
+  padding: 12px 14px !important;
+  border: 1px dashed #C4E7FB !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: #878787 !important;
+}
+
+/* Buscadores de listados base: Categorías, Subcategorías y Tipos */
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) .gi-listado-buscador {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 0 0 14px !important;
+  padding: 12px 14px !important;
+  border: 1px solid rgba(36, 55, 113, 0.14) !important;
+  border-radius: 14px !important;
+  background: #f8fbff !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) .gi-listado-buscador label {
+  color: #878787 !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) .gi-listado-buscar-input {
+  width: min(100%, 420px) !important;
+  min-height: 38px !important;
+  border-color: #c8d2e2 !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  box-shadow: 0 5px 14px rgba(16, 24, 40, 0.04) !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) .gi-listado-buscar-input:focus {
+  border-color: #243771 !important;
+  box-shadow: 0 0 0 3px rgba(36, 55, 113, 0.14), 0 8px 18px rgba(16, 24, 40, 0.06) !important;
+}
+
+.gi-admin-page .gi-listado-fila-oculta {
+  display: none !important;
+}
+
+.gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) .gi-listado-sin-resultados {
+  margin: 0 0 14px !important;
+  padding: 12px 14px !important;
+  border: 1px dashed #C4E7FB !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  color: #878787 !important;
+}
+
+@media (max-width: 782px) {
+  .gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) .gi-listado-buscador {
+    align-items: stretch !important;
+    flex-direction: column !important;
+  }
+
+  .gi-admin-page :is(#gi-tab-categorias, #gi-tab-subcategorias, #gi-tab-tipos-documento) .gi-listado-buscar-input {
+    width: 100% !important;
+  }
+}
+
+
+/* Subcategorías inline: máximo cuatro por fila al editar categoría */
+@media (max-width: 1200px) {
+  .gi-admin-page #gi-tab-categorias .gi-subcategorias-inline-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 782px) {
+  .gi-admin-page #gi-tab-categorias .gi-subcategorias-inline-lista {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* =========================================================
+   MARCA INSTITUCIONAL DESTACADA  (azul #243771 + amarillo #FBB91C)
+   Solo estético. Botones primarios en amarillo con texto azul,
+   acentos de marca por pestaña y botones de cerrar (X) en rojo.
+   ========================================================= */
+
+/* Botones primarios -> AMARILLO institucional con texto AZUL (alto contraste) */
+.gi-admin-page .button-primary,
+.gi-admin-page button.button-primary,
+.gi-admin-page input[type="submit"].button-primary,
+.gi-admin-page .button.button-primary {
+  background: #FBB91C !important;
+  border: 1px solid #e0a40f !important;
+  color: #243771 !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  box-shadow: 0 2px 6px rgba(251, 185, 28, 0.35) !important;
+}
+.gi-admin-page .button-primary:hover,
+.gi-admin-page button.button-primary:hover,
+.gi-admin-page .button.button-primary:hover {
+  background: #e9ad13 !important;
+  border-color: #c98f0a !important;
+  color: #243771 !important;
+}
+.gi-admin-page .button-primary:focus {
+  box-shadow: 0 0 0 3px rgba(36, 55, 113, 0.30) !important;
+  color: #243771 !important;
+}
+
+/* Botones secundarios -> contorno AZUL institucional (relleno al pasar el mouse) */
+.gi-admin-page .button:not(.button-primary):not(.gi-btn-eliminar):not(.gi-opciones-cerrar):not(.gi-opciones-cerrar-x) {
+  background: #fff !important;
+  border: 1px solid #243771 !important;
+  color: #243771 !important;
+  font-weight: 600 !important;
+}
+.gi-admin-page .button:not(.button-primary):not(.gi-btn-eliminar):not(.gi-opciones-cerrar):not(.gi-opciones-cerrar-x):hover {
+  background: #243771 !important;
+  color: #fff !important;
+  border-color: #243771 !important;
+}
+
+/* Pestañas: activa con subrayado AMARILLO grueso sobre azul */
+.gi-admin-page .gi-tabs .gi-tab-btn { color: #5b6577 !important; font-weight: 600 !important; }
+.gi-admin-page .gi-tabs .gi-tab-btn:hover { color: #243771 !important; background: #eefaff !important; }
+.gi-admin-page .gi-tabs .gi-tab-btn.gi-tab-activa,
+.gi-admin-page .gi-tabs .gi-tab-activa {
+  color: #243771 !important;
+  background: #fff !important;
+  border-bottom: 3px solid #FBB91C !important;
+}
+
+/* Tarjetas: línea de acento AZUL arriba (marca presente en cada pestaña) */
+.gi-admin-page .gi-card { border-top: 4px solid #243771 !important; }
+
+/* Encabezados de tabla en AZUL institucional */
+.gi-admin-page table.widefat thead th,
+.gi-admin-page .wp-list-table thead th {
+  background: #243771 !important;
+  color: #fff !important;
+  border-color: #243771 !important;
+}
+.gi-admin-page table.widefat tbody tr:hover { background: #eefaff !important; }
+
+/* Botón de cerrar con X -> ROJO */
+.gi-admin-page .gi-opciones-cerrar-x,
+.gi-admin-page .gi-opciones-cerrar {
+  background: #fff !important;
+  border: 1px solid #d92d20 !important;
+  color: #d92d20 !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+.gi-admin-page .gi-opciones-cerrar-x:hover,
+.gi-admin-page .gi-opciones-cerrar:hover,
+.gi-admin-page .gi-opciones-cerrar-x:focus {
+  background: #d92d20 !important;
+  color: #fff !important;
+  border-color: #d92d20 !important;
+}
+
+/* Foco de campos con acento AMARILLO (refuerza la paleta) */
+.gi-admin-page input[type="text"]:focus,
+.gi-admin-page input[type="search"]:focus,
+.gi-admin-page input[type="number"]:focus,
+.gi-admin-page select:focus,
+.gi-admin-page textarea:focus {
+  border-color: #243771 !important;
+  box-shadow: 0 0 0 3px rgba(251, 185, 28, 0.30) !important;
+  outline: none !important;
+}
+
+/* Contador / acentos de texto en azul institucional */
+.gi-admin-page .gi-filtro-contador { color: #243771 !important; }
+
+
+/* =========================================================
+   TABLA "PERMISOS ASIGNADOS"
+   Evita que una lista larga de categorías estire la fila y
+   desacomode los botones de la columna Acciones.
+   ========================================================= */
+
+/* Anchos fijos: la columna de acciones nunca se comprime. */
+.gi-admin-page #gi-tabla-permisos-asignados { table-layout: fixed !important; }
+.gi-admin-page #gi-tabla-permisos-asignados th:nth-child(1) { width: 16% !important; }
+.gi-admin-page #gi-tabla-permisos-asignados th:nth-child(2) { width: 11% !important; }
+.gi-admin-page #gi-tabla-permisos-asignados th:nth-child(3) { width: auto  !important; }
+.gi-admin-page #gi-tabla-permisos-asignados th:nth-child(4) { width: 9%   !important; }
+.gi-admin-page #gi-tabla-permisos-asignados th:nth-child(5) { width: 250px !important; }
+
+.gi-admin-page #gi-tabla-permisos-asignados td { vertical-align: top !important; }
+
+/* Categorías como etiquetas compactas. */
+.gi-admin-page .gi-permiso-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.gi-admin-page .gi-permiso-cat-chip {
+  display: inline-block;
+  max-width: 190px;
+  padding: 3px 10px;
+  border: 1px solid var(--gd-borde);
+  border-radius: 999px;
+  background: var(--gd-gris-claro);
+  color: var(--gd-azul-osc);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gi-admin-page .gi-permiso-cat-mas {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px dashed var(--gd-gris);
+  border-radius: 999px;
+  color: var(--gd-gris);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.gi-admin-page .gi-permiso-cats-total {
+  display: block;
+  margin-top: 6px;
+  color: var(--gd-gris);
+  font-size: 11px;
+}
+
+/* Acciones: fila ordenada que envuelve sin romperse. */
+.gi-admin-page .gi-permiso-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.gi-admin-page .gi-permiso-acciones form { margin: 0 !important; }
+
+.gi-admin-page .gi-permiso-acciones .button {
+  margin: 0 !important;
+  white-space: nowrap;
+}
+
+/* En pantallas angostas la tabla vuelve a fluir. */
+@media screen and (max-width: 1100px) {
+  .gi-admin-page #gi-tabla-permisos-asignados { table-layout: auto !important; }
+  .gi-admin-page #gi-tabla-permisos-asignados th:nth-child(5) { width: auto !important; }
+}
+
+
+/* =========================================================
+   MODAL DE CONFIRMACIÓN MÚLTIPLE (Gestor Institucional)
+   ========================================================= */
+.gi-confirmar {
+  /* Por encima de TODO lo demás del plugin. En la pestaña Organización el
+     modal sube a 160000, y el visor y otras capas llegan a 200000 y 1000000:
+     con el valor anterior (100001) el diálogo quedaba detrás del modal y
+     había que cerrarlo para poder leerlo. */
+  position: fixed; inset: 0; z-index: 1000002;
+  display: none; align-items: center; justify-content: center;
+  padding: 24px; background: rgba(15, 23, 42, .66);
+}
+.gi-confirmar.gi-confirmar-visible { display: flex; }
+.gi-confirmar-panel {
+  width: min(100%, 460px); padding: 30px;
+  border: 1px solid #fecaca; border-radius: 18px; background: #fff;
+  text-align: center; box-shadow: 0 24px 60px rgba(15, 23, 42, .3);
+}
+.gi-confirmar-icono {
+  display: grid; place-items: center; width: 54px; height: 54px;
+  margin: 0 auto 14px; border-radius: 50%;
+  background: #fef2f2; color: #b42318; font-size: 30px; font-weight: 800;
+}
+.gi-confirmar-paso {
+  margin: 0 0 8px; color: #b42318; font-size: 12px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.gi-confirmar-panel h2 { margin: 0 0 10px; color: #1f2f67; font-size: 20px; line-height: 1.3; }
+.gi-confirmar-texto { margin: 0; color: #667085; font-size: 14px; line-height: 1.6; }
+.gi-confirmar-acciones { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+.gi-confirmar-acciones button {
+  min-height: 40px; padding: 0 20px; border-radius: 9px;
+  border: 1px solid #d0d5dd; background: #fff; color: #344054;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.gi-confirmar-acciones button:hover { background: #f7f9fc; }
+.gi-confirmar-si { border-color: #b42318 !important; background: #b42318 !important; color: #fff !important; }
+.gi-confirmar-si:hover { filter: brightness(1.1); }
+
+.gi-acciones { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gi-acciones form { margin: 0 !important; }
+.gi-acciones .button { margin: 0 !important; }
+.gi-btn-eliminar { color: #b42318 !important; border-color: #f0b4b4 !important; }
+.gi-btn-eliminar:hover { background: #fef2f2 !important; }
+.gi-modo-edicion {
+  padding: 10px 14px; margin-bottom: 14px;
+  background: #fff8e5; border-left: 4px solid #f0c000; border-radius: 0;
+  color: #5a4a00; font-size: 13px;
+}
+
+
+/* =========================================================
+   CHECKLIST DE ASIGNACIÓN DE TIPOS (Paso 4)
+   ========================================================= */
+.gi-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  max-width: 760px;
+}
+.gi-checklist-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--gi-borde, #d5dbe6);
+  border-radius: 10px; background: #fff; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.gi-checklist-item:hover { border-color: #7aa7d9; background: #f7fbff; }
+.gi-checklist-item input { margin: 0; }
+.gi-sigla-chip {
+  display: inline-block; padding: 1px 8px; margin-left: 4px;
+  border-radius: 999px; background: #eef2f9; color: #1f2f67;
+  font-size: 11px; font-weight: 700;
+}
+
+
+/* =========================================================
+   PESTAÑA "ORGANIZACIÓN": la vista del portal dentro del panel
+   ========================================================= */
+.gi-organizacion-lienzo .gi-front {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+/* Dentro del panel, la tarjeta contenedora del portal no necesita su propia
+   sombra ni fondo: ya está dentro de una .gi-card del admin. */
+.gi-organizacion-lienzo .gi-front > .gi-front-card {
+  box-shadow: none;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  background: #fff;
+}
+/* Los modales deben quedar por encima del menú lateral de WordPress. */
+.gi-organizacion-lienzo .gi-front-modal,
+.gi-front-modal.gi-front-visor { z-index: 160000; }
+
+
+/* =========================================================
+   PESTAÑAS FUSIONADAS: encabezados de nivel y tipos por fila
+   ========================================================= */
+.gi-nivel-encabezado {
+  display: flex; align-items: flex-start; gap: 14px;
+  margin: 26px 0 12px; padding: 0 4px;
+}
+.gi-nivel-encabezado:first-child { margin-top: 8px; }
+.gi-nivel-num {
+  display: grid; place-items: center; flex: 0 0 32px; height: 32px;
+  border-radius: 50%; background: #243771; color: #fff;
+  font-size: 15px; font-weight: 800;
+}
+.gi-nivel-titulo { margin: 2px 0 2px; font-size: 17px; color: #243771; }
+.gi-nivel-ayuda { margin: 0; font-size: 13px; color: #667085; }
+
+/* Distintivos de sigla y de tipo en las tablas */
+.gi-sigla-chip {
+  display: inline-block; padding: 1px 9px; border-radius: 999px;
+  background: #243771; color: #fff; font-size: 11px; font-weight: 800;
+}
+.gi-tipo-chip {
+  display: inline-block; padding: 2px 9px; margin: 2px 3px 2px 0;
+  border-radius: 999px; background: #eef2f9; color: #1f2f67;
+  font-size: 11px; font-weight: 700;
+}
+.gi-sin-tipos { color: #b42318; font-size: 12px; }
+.gi-codigo-previo { color: #667085; }
+
+/* Fila expandida de gestión de tipos */
+.gi-fila-tipos > td { background: #f7fbff !important; }
+.gi-gestion-tipos { padding: 14px 6px 18px; }
+.gi-gestion-tipos hr { margin: 18px 0 12px; border: 0; border-top: 1px solid #dfe4ec; }
+.gi-tabla-asignados { max-width: 620px; }
+.gi-tabla-departamentos td { vertical-align: middle; }
+
+
+/* =========================================================
+   VENTANAS DE REGISTRO EN EL PANEL
+   Las tablas ya no ocupan la pantalla: aparecen al pedirlas.
+   ========================================================= */
+.gi-ventana {
+  position: fixed; inset: 0; z-index: 99000;
+  display: none; align-items: flex-start; justify-content: center;
+  padding: 40px 20px; background: rgba(15, 23, 42, .55);
+  overflow-y: auto;
+}
+.gi-ventana.gi-ventana-abierta { display: flex; }
+.gi-ventana-panel {
+  width: min(100%, 1100px); margin: auto;
+  background: #fff; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 30px 70px rgba(15, 23, 42, .35);
+  animation: gi-ventana-entrada .16s ease-out;
+}
+@keyframes gi-ventana-entrada {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+.gi-ventana-cabecera {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px 24px; background: #243771; color: #fff;
+}
+.gi-ventana-cabecera h2 { margin: 0; color: #fff; font-size: 19px; }
+.gi-ventana-kicker {
+  display: block; font-size: 11px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; opacity: .8;
+}
+.gi-ventana-x {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border: 0; border-radius: 8px; background: rgba(255,255,255,.15);
+  color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+}
+.gi-ventana-x:hover { background: rgba(255,255,255,.3); }
+.gi-ventana-cuerpo { padding: 22px 24px; max-height: 70vh; overflow-y: auto; }
+.gi-ventana-pie {
+  padding: 14px 24px; border-top: 1px solid #e4e7ec; background: #f8fafc;
+  display: flex; justify-content: flex-end;
+}
+
+/* Buscador dentro de las ventanas */
+.gi-ventana-buscador { margin-bottom: 16px; }
+.gi-ventana-buscador input {
+  width: 100%; max-width: 420px; min-height: 38px; padding: 6px 14px;
+  border: 1px solid #c3ccd9; border-radius: 8px; font-size: 14px;
+}
+.gi-ventana-sin-resultados { color: #667085; font-style: italic; }
+
+/* Botón "Ver registro" en cada apartado */
+.gi-ver-registro {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.gi-apartado-acciones {
+  display: flex; justify-content: flex-end; margin: -6px 0 10px;
+}
+
+/* Anidamiento: la ventana de tipos va por encima de la de registro */
+.gi-ventana-tipos { z-index: 99500; }
+/* Y las confirmaciones (z-index 1000002) quedan por encima de todo. */
+
+
+/* =========================================================
+   CARGA RÁPIDA DE DOCUMENTOS
+   ========================================================= */
+.gi-paso-titulo {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 14px; font-size: 15px; font-weight: 700; color: #243771;
+}
+.gi-paso-num {
+  display: grid; place-items: center; width: 24px; height: 24px;
+  border-radius: 50%; background: #243771; color: #fff; font-size: 12px; font-weight: 800;
+}
+
+.gi-destino {
+  padding: 18px 20px; margin-bottom: 20px;
+  border: 1px solid #dce4f0; border-radius: 12px; background: #f7fbff;
+}
+.gi-destino-campos {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+}
+.gi-destino-campo { display: flex; flex-direction: column; gap: 5px; }
+.gi-destino-campo label { font-size: 12px; font-weight: 700; color: #243771; }
+.gi-destino-campo select { width: 100%; max-width: 100%; }
+
+.gi-sin-destino {
+  display: grid; place-items: center; gap: 10px;
+  padding: 42px 20px; color: #8a93a3; text-align: center;
+  border: 1px dashed #cfd8e6; border-radius: 12px;
+}
+.gi-sin-destino[hidden] { display: none; }
+.gi-sin-destino p { margin: 0; font-size: 14px; }
+
+.gi-panel-destino[hidden] { display: none; }
+.gi-destino-resumen {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 13px 18px; margin-bottom: 20px;
+  border-radius: 10px; background: #243771; color: #fff;
+}
+.gi-destino-ruta { font-size: 15px; font-weight: 700; }
+.gi-destino-codigo { font-size: 13px; opacity: .92; }
+.gi-destino-codigo code {
+  padding: 2px 9px; margin-left: 4px; border-radius: 5px;
+  background: rgba(255,255,255,.2); color: #fff; font-weight: 800;
+}
+
+.gi-form-carga { padding-bottom: 6px; }
+.gi-form-carga input[type="file"] { padding: 6px 0; }
+
+.gi-lista-destino { margin-top: 22px; padding-top: 18px; border-top: 1px solid #e4e7ec; }
+.gi-lista-destino h3 { margin: 0 0 12px; font-size: 15px; color: #243771; }
+
+/* El distintivo de extensión también se usa en el panel */
+.gi-admin-page .gi-front-ext {
+  display: inline-block; padding: 2px 8px; border-radius: 5px;
+  font-size: 11px; font-weight: 800;
+  background: #eceff4; color: #4b5563;
+}
+.gi-admin-page .gi-ext-pdf    { background: #fdeaea; color: #a32d2d; }
+.gi-admin-page .gi-ext-word   { background: #e6f0fb; color: #14539a; }
+.gi-admin-page .gi-ext-excel  { background: #e5f4ec; color: #12694a; }
+.gi-admin-page .gi-ext-ppt    { background: #fdeee2; color: #98420f; }
+.gi-admin-page .gi-ext-drawio { background: #f0ecfb; color: #4a3a94; }
+
+
+/* =========================================================
+   AVISOS
+   ========================================================= */
+.gi-admin-page .gi-aviso {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 16px 18px; margin: 0 0 18px;
+  border-radius: 11px; border: 1px solid #dfe4ec;
+  background: #fff; border-left-width: 5px;
+  animation: gi-aviso-entra .2s ease-out;
+}
+@keyframes gi-aviso-entra {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+.gi-admin-page .gi-aviso-icono {
+  display: grid; place-items: center; flex: 0 0 30px; height: 30px;
+  border-radius: 50%; font-size: 16px; font-weight: 800; line-height: 1;
+}
+.gi-admin-page .gi-aviso-texto { min-width: 0; }
+.gi-admin-page .gi-aviso-titulo {
+  display: block; margin-bottom: 3px; font-size: 14px; font-weight: 800;
+}
+.gi-admin-page .gi-aviso-mensaje {
+  margin: 0; font-size: 13.5px; line-height: 1.55; color: #4b5563;
+}
+.gi-admin-page .gi-aviso-mensaje strong { color: #1f2937; }
+
+.gi-admin-page .gi-aviso-error {
+  border-color: #f3c9c4; border-left-color: #c0392b; background: #fef7f6;
+}
+.gi-admin-page .gi-aviso-error .gi-aviso-icono { background: #fbe0dc; color: #a5271a; }
+.gi-admin-page .gi-aviso-error .gi-aviso-titulo { color: #a5271a; }
+
+.gi-admin-page .gi-aviso-success {
+  border-color: #bfe3cf; border-left-color: #1d9e75; background: #f4fbf7;
+}
+.gi-admin-page .gi-aviso-success .gi-aviso-icono { background: #d5f0e2; color: #0f6b4d; }
+.gi-admin-page .gi-aviso-success .gi-aviso-titulo { color: #0f6b4d; }
+
+.gi-admin-page .gi-aviso-warning {
+  border-color: #f5dfa8; border-left-color: #c98a00; background: #fffbf1;
+}
+.gi-admin-page .gi-aviso-warning .gi-aviso-icono { background: #fcecc4; color: #8a6100; }
+.gi-admin-page .gi-aviso-warning .gi-aviso-titulo { color: #8a6100; }
+
+.gi-admin-page .gi-aviso-info {
+  border-color: #c8ddf3; border-left-color: #2d6da4; background: #f5f9fd;
+}
+.gi-admin-page .gi-aviso-info .gi-aviso-icono { background: #d8e8f8; color: #1d5583; }
+.gi-admin-page .gi-aviso-info .gi-aviso-titulo { color: #1d5583; }
+
+
+/* =========================================================
+   RUTA OBLIGATORIA EN LA CARGA DE DOCUMENTOS
+   ========================================================= */
+.gi-destino-ayuda { margin: -6px 0 16px; font-size: 13px; color: #667085; }
+
+.gi-ruta {
+  list-style: none; counter-reset: gi-ruta; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 16px;
+}
+.gi-ruta-paso {
+  position: relative; counter-increment: gi-ruta;
+  display: flex; flex-direction: column; gap: 6px;
+  padding-top: 4px;
+}
+.gi-ruta-paso label {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 700; color: #243771;
+}
+.gi-ruta-paso label::before {
+  content: counter(gi-ruta);
+  display: grid; place-items: center; width: 19px; height: 19px;
+  border-radius: 50%; background: #dbe3f1; color: #33477e;
+  font-size: 11px; font-weight: 800;
+}
+.gi-ruta-paso select { width: 100%; }
+/* Un paso ya resuelto se marca en verde para ver el avance */
+.gi-ruta-paso select:not(:disabled):valid + .gi-ruta-vacio { display: none; }
+.gi-ruta-paso select:disabled { background: #f2f4f8; color: #98a2b3; cursor: not-allowed; }
+
+.gi-ruta-vacio {
+  margin: 2px 0 0; padding: 8px 10px;
+  border-radius: 7px; background: #fffbf1; border: 1px solid #f5dfa8;
+  font-size: 12px; line-height: 1.45; color: #7a5a00;
+}
+.gi-ruta-vacio[hidden] { display: none; }
+
+/* Resumen del destino con la ruta completa */
+.gi-destino-resumen {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 14px 18px; margin-bottom: 20px;
+  border-radius: 10px; background: #243771; color: #fff;
+}
+.gi-destino-ruta-completa { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.gi-destino-etiqueta {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; opacity: .72;
+}
+.gi-destino-migas { font-size: 14px; line-height: 1.4; }
+.gi-destino-migas strong { font-weight: 800; }
+.gi-miga-sep { margin: 0 6px; opacity: .55; }
+
+@media (max-width: 782px) {
+  .gi-ruta { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   CONFIRMACIÓN ESCRITA (tercer paso al eliminar)
+   ========================================================= */
+
+.gi-confirmar-impacto {
+  list-style: none; margin: 16px 0 0; padding: 14px 16px;
+  border: 1px solid #fee4e2; border-radius: 10px; background: #fffbfa;
+  text-align: left;
+}
+.gi-confirmar-impacto li {
+  position: relative; margin: 0; padding-left: 20px;
+  font-size: 13.5px; line-height: 1.9; color: #912018;
+}
+.gi-confirmar-impacto li::before {
+  position: absolute; left: 4px; color: #d92d20; content: "\2022"; font-weight: 700;
+}
+
+.gi-confirmar-escribir { margin-top: 20px; text-align: left; }
+.gi-confirmar-escribir[hidden] { display: none; }
+.gi-confirmar-escribir-label {
+  display: block; margin-bottom: 8px; font-size: 13.5px; color: #344054;
+}
+.gi-confirmar-escribir-nombre {
+  padding: 2px 7px; border-radius: 5px;
+  background: #f2f4f7; color: #b42318;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px;
+}
+.gi-confirmar-escribir-input {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid #d0d5dd; border-radius: 9px;
+  font-size: 15px; line-height: 1.4;
+}
+.gi-confirmar-escribir-input:focus {
+  border-color: #b42318; outline: 3px solid #fee4e2; outline-offset: 0;
+}
+.gi-confirmar-escribir-pista { margin: 8px 0 0; font-size: 12.5px; color: #98a2b3; }
+
+/* El botón se mantiene apagado hasta que el texto coincide exacto. */
+.gi-confirmar-si:disabled {
+  border-color: #e4e7ec !important; background: #e4e7ec !important;
+  color: #98a2b3 !important; cursor: not-allowed; filter: none;
+}
+.gi-confirmar-impacto li.gi-confirmar-nota {
+  margin-top: 8px; padding-left: 0; border-top: 1px solid #fee4e2; padding-top: 8px;
+  color: #667085; font-size: 12.5px; line-height: 1.6;
+}
+.gi-confirmar-impacto li.gi-confirmar-nota::before { content: none; }
+
+/* =========================================================
+   PESTAÑA ORGANIZACIÓN: cabecera
+   Comparte el mismo ancho y margen que el árbol de abajo,
+   para que los bordes de las dos cajas coincidan.
+   ========================================================= */
+
+.gi-org-cabecera {
+  margin: 0 0 16px;
+  padding: 22px 24px;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #243771;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.gi-org-cabecera-fila {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap;
+}
+
+.gi-org-cabecera-texto { flex: 1 1 420px; min-width: 0; }
+.gi-org-cabecera-texto h2 {
+  margin: 0 0 6px; padding: 0; border: 0;
+  font-size: 20px; font-weight: 700; line-height: 1.25; color: #1f2f67;
+}
+.gi-org-cabecera-texto p {
+  margin: 0; max-width: 68ch;
+  font-size: 13.5px; line-height: 1.6; color: #667085;
+}
+
+.gi-org-enlaces { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gi-org-enlace {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 16px;
+  border: 1.5px solid #d7dce7; border-radius: 999px;
+  background: #fff; color: #243771;
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+  white-space: nowrap;
+}
+.gi-org-enlace:hover, .gi-org-enlace:focus-visible {
+  border-color: #243771; background: #243771; color: #fff;
+}
+
+/* Totales: dan contexto sin obligar a abrir nada. */
+.gi-org-totales {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin: 18px 0 0; padding: 16px 0 0;
+  border-top: 1px solid #eef1f6;
+}
+.gi-org-totales > div {
+  flex: 1 1 128px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: #f7f9fc;
+}
+.gi-org-totales dt {
+  margin: 0 0 2px;
+  font-size: 11px; font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; color: #8a94a6;
+}
+.gi-org-totales dd {
+  margin: 0;
+  font-size: 22px; font-weight: 700; line-height: 1.1; color: #243771;
+}
+
+.gi-org-nota {
+  margin: 14px 0 0; padding: 10px 14px;
+  border: 1px dashed #d7dce7; border-radius: 9px; background: #f9fafb;
+  font-size: 13px; color: #667085;
+}
+.gi-org-nota code {
+  padding: 2px 7px; border-radius: 5px;
+  background: #eef2f8; color: #243771; font-size: 12.5px;
+}
+
+@media (max-width: 782px) {
+  .gi-org-enlaces { width: 100%; }
+  .gi-org-enlace { flex: 1 1 auto; justify-content: center; }
+}
+
+/* =========================================================
+   PANEL DE REPARACIÓN DE ARCHIVOS
+   Solo aparece cuando hay documentos cuyo archivo no está
+   donde esta versión lo busca.
+   ========================================================= */
+
+.gi-reparacion {
+  margin: 0 0 18px;
+  padding: 20px 22px;
+  border: 1px solid #fec84b;
+  border-left: 4px solid #dc6803;
+  border-radius: 12px;
+  background: #fffcf5;
+}
+
+.gi-reparacion-cabecera { display: flex; align-items: flex-start; gap: 14px; }
+.gi-reparacion-icono {
+  display: grid; place-items: center; flex: none;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #fef0c7; color: #b54708; font-weight: 700; font-size: 17px;
+}
+.gi-reparacion-cabecera h3 {
+  margin: 0 0 5px; font-size: 16px; font-weight: 700; color: #93370d;
+}
+.gi-reparacion-cabecera p {
+  margin: 0; max-width: 78ch; font-size: 13.5px; line-height: 1.6; color: #7a5b21;
+}
+
+.gi-reparacion-resumen,
+.gi-reparacion-perdidos {
+  margin: 16px 0 10px; font-size: 13.5px; line-height: 1.6; color: #7a5b21;
+}
+.gi-reparacion-perdidos { padding-top: 14px; border-top: 1px solid #fee6a8; }
+
+.gi-reparacion-lista {
+  list-style: none; margin: 0 0 14px; padding: 12px 14px;
+  max-height: 190px; overflow-y: auto;
+  border: 1px solid #fee6a8; border-radius: 9px; background: #fff;
+}
+.gi-reparacion-lista li {
+  display: flex; align-items: baseline; gap: 10px;
+  margin: 0; padding: 4px 0; font-size: 13px; color: #475467;
+}
+.gi-reparacion-lista li + li { border-top: 1px solid #f6f7f9; }
+.gi-reparacion-lista code {
+  flex: none; padding: 2px 8px; border-radius: 5px;
+  background: #243771; color: #fff; font-size: 11.5px; font-weight: 600;
+}
+.gi-reparacion-lista .gi-reparacion-mas {
+  color: #98a2b3; font-style: italic; border-top: 1px solid #f6f7f9;
+}
+
+/* =========================================================
+   PANTALLA DE BIENVENIDA DEL ADMINISTRADOR
+   Reutiliza los estilos del suscriptor (.gi-sus-*), ajustados
+   al contexto de wp-admin.
+   ========================================================= */
+.gi-bienvenida-admin { margin: 20px 20px 0 2px; }
+.gi-bienvenida-admin[hidden] { display: none !important; }
+.gi-panel-admin[hidden] { display: none !important; }
+
+/* El panel del suscriptor dentro de wp-admin: quitar el centrado a 1180px
+   para que ocupe el ancho disponible junto al menú lateral. */
+.gi-bienvenida-admin .gi-suscriptor,
+.gi-bienvenida-admin.gi-suscriptor { max-width: none; margin: 0; padding: 0; }
+
+/* =========================================================
+   BOTÓN "VER CATÁLOGO DE TIPOS"
+   Tarjeta-botón amplia y clara, en vez de la tabla siempre visible.
+   ========================================================= */
+.gi-btn-catalogo {
+  display: inline-flex; align-items: center; gap: 16px;
+  width: 100%; max-width: 460px;
+  padding: 16px 20px;
+  border: 1px solid #dbe3ef;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff 0%, #f6f9fe 100%);
+  cursor: pointer; text-align: left;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.gi-btn-catalogo:hover {
+  border-color: #243771;
+  box-shadow: 0 10px 24px rgba(36, 55, 113, .14);
+  transform: translateY(-2px);
+}
+.gi-btn-catalogo-icono {
+  display: grid; place-items: center; flex: none;
+  width: 46px; height: 46px; border-radius: 12px;
+  background: #243771; color: #fff;
+}
+.gi-btn-catalogo-texto { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.gi-btn-catalogo-texto strong { font-size: 15px; font-weight: 700; color: #243771; }
+.gi-btn-catalogo-texto small { font-size: 12.5px; color: #7a8699; }
+.gi-btn-catalogo-flecha {
+  flex: none; font-size: 22px; color: #b6c2d6; line-height: 1;
+  transition: transform .18s ease, color .18s ease;
+}
+.gi-btn-catalogo:hover .gi-btn-catalogo-flecha { transform: translateX(4px); color: #243771; }
+
+/* =========================================================
+   AVISOS: botón cerrar y animación de salida
+   ========================================================= */
+.gi-admin-page .gi-aviso { position: relative; }
+.gi-admin-page .gi-aviso-cerrar {
+  flex: none; margin-left: auto;
+  width: 26px; height: 26px; padding: 0;
+  border: none; border-radius: 7px;
+  background: transparent; color: #98a2b3;
+  font-size: 20px; line-height: 1; cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.gi-admin-page .gi-aviso-cerrar:hover { background: rgba(0,0,0,.06); color: #475467; }
+
+/* Salida suave: se desvanece y colapsa su alto antes de quitarse del DOM. */
+.gi-admin-page .gi-aviso.gi-aviso-saliendo {
+  opacity: 0;
+  transform: translateY(-6px);
+  max-height: 0;
+  margin-top: 0; margin-bottom: 0;
+  padding-top: 0; padding-bottom: 0;
+  overflow: hidden;
+  transition: opacity .25s ease, transform .25s ease, max-height .3s ease,
+              margin .3s ease, padding .3s ease;
+}
+
+/* Campos de ubicación bloqueados al editar (proceso/subdirección fijos) */
+.gi-admin-page select:disabled {
+  background: #f2f4f7; color: #667085; cursor: not-allowed;
+  border-color: #e4e7ec; opacity: 1;
+}
+
+/* =========================================================
+   BOTÓN "LIMPIAR" — devuelve la pestaña a su estado inicial
+   ========================================================= */
+.gi-btn-limpiar {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 14px;
+  border: 1px solid #d5dce8; border-radius: 8px;
+  background: #fff; color: #46536b;
+  font-size: 13px; font-weight: 500;
+  text-decoration: none; cursor: pointer;
+  transition: border-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.gi-btn-limpiar:hover, .gi-btn-limpiar:focus {
+  border-color: #243771; color: #243771;
+  box-shadow: 0 3px 10px rgba(36, 55, 113, .10);
+}
+.gi-btn-limpiar svg { flex: none; }
+
+/* En la barra de acciones, separado del botón de registro */
+.gi-apartado-acciones { gap: 10px; }
+
+/* En el encabezado de Documentos, alineado a la derecha */
+.gi-nivel-encabezado .gi-btn-limpiar { margin-left: auto; align-self: center; }

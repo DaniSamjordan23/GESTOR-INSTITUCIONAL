@@ -1,0 +1,1623 @@
+/* =========================================================
+   PANEL ADMINISTRATIVO - GESTIÓN DOCUMENTAL
+   Diseño visual profesional para el panel del plugin.
+   ========================================================= */
+
+/* =========================================================
+   CONTENEDOR GENERAL
+   ========================================================= */
+
+.gi-admin-page {
+    max-width: 100% !important;
+    color: #243771;
+}
+
+.gi-admin-page h1 {
+    margin: 18px 0 22px !important;
+    font-size: 30px !important;
+    font-weight: 700 !important;
+    color: #243771 !important;
+}
+
+.gi-admin-encabezado {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 18px !important;
+    max-width: 1500px !important;
+}
+
+.gi-admin-volver-portal {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-height: 42px !important;
+    padding: 8px 16px !important;
+    border: 1px solid #243771 !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    color: #243771 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: 0 5px 14px rgba(36, 55, 113, .09) !important;
+    transition: background-color .18s ease, color .18s ease, transform .18s ease !important;
+}
+
+.gi-admin-volver-portal:hover,
+.gi-admin-volver-portal:focus-visible {
+    background: #243771 !important;
+    color: #ffffff !important;
+    transform: translateX(-2px) !important;
+    outline: 3px solid #c4e7fb !important;
+    outline-offset: 2px !important;
+}
+
+@media (max-width: 700px) {
+    .gi-admin-encabezado { align-items: flex-start !important; flex-direction: column !important; }
+    .gi-admin-volver-portal { margin-bottom: 12px !important; }
+}
+
+.gi-admin-page h2 {
+    margin-top: 0 !important;
+    margin-bottom: 18px !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: #243771 !important;
+}
+
+.gi-admin-page h3 {
+    margin: 18px 0 10px !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    color: #243771 !important;
+}
+
+.gi-admin-page p.description,
+.gi-admin-page .description {
+    color: #878787 !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+/* =========================================================
+   PESTAÑAS
+   ========================================================= */
+
+.gi-tabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin: 0 0 22px !important;
+    padding: 10px !important;
+    max-width: 1500px !important;
+    background: #ffffff !important;
+    border: 1px solid #dcdcde !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(23, 32, 51, 0.06) !important;
+}
+
+.gi-tab-btn {
+    border: 1px solid transparent !important;
+    background: #f5f7fb !important;
+    color: #243771 !important;
+    padding: 11px 16px !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    font-weight: 700 !important;
+    transition: all 0.2s ease !important;
+}
+
+.gi-tab-btn:hover {
+    background: #eefaff !important;
+    border-color: #C4E7FB !important;
+    color: #243771 !important;
+}
+
+.gi-tab-btn.gi-tab-activa {
+    background: #243771 !important;
+    border-color: #243771 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 14px rgba(36, 55, 113, 0.22) !important;
+}
+
+.gi-tab-contenido {
+    display: none !important;
+}
+
+.gi-tab-contenido.gi-tab-visible {
+    display: block !important;
+}
+
+/* =========================================================
+   TARJETAS
+   ========================================================= */
+
+.gi-card {
+    max-width: 1500px !important;
+    margin: 0 0 24px !important;
+    padding: 24px !important;
+    background: #ffffff !important;
+    border: 1px solid #dcdcde !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 24px rgba(23, 32, 51, 0.07) !important;
+}
+
+.gi-card > h2 {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1px solid #edf0f5 !important;
+}
+
+.gi-card > h2::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 8px !important;
+    height: 24px !important;
+    border-radius: 20px !important;
+    background: #243771 !important;
+}
+
+.gi-modo-edicion {
+    margin: 0 0 18px !important;
+    padding: 12px 14px !important;
+    background: #fff7df !important;
+    border-left: 4px solid #FBB91C !important;
+    border-radius: 10px !important;
+    color: #513b00 !important;
+}
+
+/* =========================================================
+   FORMULARIOS
+   ========================================================= */
+
+.gi-admin-page .form-table {
+    margin-top: 8px !important;
+}
+
+.gi-admin-page .form-table th {
+    width: 230px !important;
+    padding: 18px 12px 18px 0 !important;
+    color: #243771 !important;
+    font-weight: 700 !important;
+}
+
+.gi-admin-page .form-table td {
+    padding: 14px 10px !important;
+}
+
+.gi-admin-page input[type="text"],
+.gi-admin-page input[type="search"],
+.gi-admin-page input[type="file"],
+.gi-admin-page select,
+.gi-admin-page textarea {
+    border: 1px solid #c9d2df !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+.gi-admin-page input[type="text"],
+.gi-admin-page input[type="search"],
+.gi-admin-page select {
+    min-height: 40px !important;
+}
+
+.gi-admin-page textarea {
+    padding: 10px 12px !important;
+}
+
+.gi-admin-page input[type="text"]:focus,
+.gi-admin-page input[type="search"]:focus,
+.gi-admin-page select:focus,
+.gi-admin-page textarea:focus {
+    border-color: #243771 !important;
+    box-shadow: 0 0 0 2px rgba(36, 55, 113, 0.16) !important;
+    outline: none !important;
+}
+
+.gi-admin-page .regular-text,
+.gi-admin-page .large-text {
+    max-width: 760px !important;
+    width: 100% !important;
+}
+
+.gi-admin-page input[type="file"] {
+    padding: 9px !important;
+    background: #f8fafc !important;
+}
+
+/* =========================================================
+   SELECT2
+   ========================================================= */
+
+.gi-admin-page .select2-container {
+    width: 100% !important;
+    max-width: 760px !important;
+}
+
+.gi-admin-page .select2-container--default .select2-selection--single {
+    min-height: 40px !important;
+    border-color: #c9d2df !important;
+    border-radius: 10px !important;
+}
+
+.gi-admin-page .select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 38px !important;
+    padding-left: 12px !important;
+}
+
+.gi-admin-page .select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 38px !important;
+}
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
+.gi-admin-page .button {
+    min-height: 36px !important;
+    padding: 5px 12px !important;
+    border-radius: 9px !important;
+    font-weight: 600 !important;
+    line-height: 24px !important;
+}
+
+.gi-admin-page .button-primary {
+    background: #243771 !important;
+    border-color: #243771 !important;
+    color: #ffffff !important;
+}
+
+.gi-admin-page .button-primary:hover {
+    background: #243771 !important;
+    border-color: #243771 !important;
+}
+
+.gi-btn-eliminar {
+    color: #b42318 !important;
+    border-color: #f1a6a0 !important;
+    background: #fff5f5 !important;
+}
+
+.gi-btn-eliminar:hover {
+    color: #ffffff !important;
+    border-color: #b42318 !important;
+    background: #b42318 !important;
+}
+
+.gi-btn-ver-archivo {
+    color: #243771 !important;
+    border-color: #C4E7FB !important;
+    background: #eefaff !important;
+}
+
+.gi-btn-ver-archivo:hover {
+    color: #ffffff !important;
+    border-color: #243771 !important;
+    background: #243771 !important;
+}
+
+/* =========================================================
+   TABLAS
+   ========================================================= */
+
+.gi-admin-page .widefat {
+    border: 1px solid #dfe4ec !important;
+    border-radius: 14px !important;
+    overflow: visible !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    box-shadow: 0 4px 14px rgba(23, 32, 51, 0.04) !important;
+}
+
+.gi-admin-page .widefat thead th {
+    background: #f1f5f9 !important;
+    color: #243771 !important;
+    font-weight: 800 !important;
+    border-bottom: 1px solid #dfe4ec !important;
+    padding: 13px 12px !important;
+}
+
+.gi-admin-page .widefat tbody td {
+    padding: 14px 12px !important;
+    vertical-align: top !important;
+    border-bottom: 1px solid #edf0f5 !important;
+}
+
+.gi-admin-page .widefat tbody tr:hover td {
+    background: #f8fbff !important;
+}
+
+.gi-admin-page .striped > tbody > :nth-child(odd) {
+    background-color: #ffffff !important;
+}
+
+.gi-admin-page .striped > tbody > :nth-child(even) {
+    background-color: #fbfcfe !important;
+}
+
+/* =========================================================
+   BUSCADORES
+   ========================================================= */
+
+.gi-buscador-contenedor {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 0 18px !important;
+    padding: 14px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+}
+
+.gi-buscador-contenedor label {
+    font-weight: 800 !important;
+    color: #243771 !important;
+}
+
+.gi-buscador-contenedor input {
+    max-width: 520px !important;
+}
+
+.gi-sin-resultados {
+    display: none;
+    margin-top: 14px !important;
+    padding: 12px 14px !important;
+    background: #fff7df !important;
+    border-left: 4px solid #FBB91C !important;
+    border-radius: 10px !important;
+}
+
+/* =========================================================
+   ACCIONES Y MENÚS DESPLEGABLES
+   ========================================================= */
+
+.gi-acciones {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    align-items: center !important;
+}
+
+.gi-acciones form {
+    display: inline-block !important;
+    margin: 0 !important;
+}
+
+.gi-menu-acciones {
+    position: relative !important;
+    display: inline-block !important;
+    margin: 2px 4px 2px 0 !important;
+    vertical-align: top !important;
+}
+
+.gi-menu-acciones > .button {
+    background: #ffffff !important;
+    border-color: #c9d2df !important;
+    color: #243771 !important;
+}
+
+.gi-menu-acciones > .button:hover,
+.gi-menu-acciones:focus-within > .button {
+    background: #eefaff !important;
+    border-color: #243771 !important;
+    color: #243771 !important;
+}
+
+.gi-menu-acciones-contenido {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 6px) !important;
+    left: 0 !important;
+    z-index: 5000 !important;
+    min-width: 240px !important;
+    max-width: min(92vw, 560px) !important;
+    padding: 10px !important;
+    background: #ffffff !important;
+    border: 1px solid #dfe4ec !important;
+    border-radius: 12px !important;
+    box-shadow: 0 14px 32px rgba(23, 32, 51, 0.16) !important;
+}
+
+.gi-menu-acciones:hover .gi-menu-acciones-contenido,
+.gi-menu-acciones:focus-within .gi-menu-acciones-contenido {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+.gi-menu-acciones-contenido .button,
+.gi-menu-acciones-contenido form,
+.gi-menu-acciones-contenido button {
+    width: 100% !important;
+    text-align: left !important;
+}
+
+.gi-menu-acciones-contenido form {
+    margin: 0 !important;
+}
+
+/* =========================================================
+   ARCHIVOS POR DOCUMENTO
+   ========================================================= */
+
+.gi-lista-archivos-documento {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    margin-top: 10px !important;
+}
+
+.gi-archivo-documento-item {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding: 12px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+}
+
+.gi-form-agregar-archivo {
+    margin-top: 12px !important;
+    padding: 14px !important;
+    background: #f8fafc !important;
+    border: 1px dashed #b8c7d9 !important;
+    border-radius: 14px !important;
+}
+
+.gi-no-visualizable {
+    display: inline-block !important;
+    padding: 6px 10px !important;
+    background: #f1f5f9 !important;
+    border: 1px solid #d8dee8 !important;
+    border-radius: 999px !important;
+    color: #878787 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}
+
+/* =========================================================
+   MODAL VISUALIZADOR PDF
+   ========================================================= */
+
+.gi-modal-visor {
+    display: none !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 200000 !important;
+    padding: 28px !important;
+    background: rgba(15, 23, 42, 0.72) !important;
+}
+
+.gi-modal-visor.gi-modal-activo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.gi-modal-contenido {
+    width: min(1100px, 96vw) !important;
+    height: min(780px, 90vh) !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    border-radius: 18px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
+}
+
+.gi-modal-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 16px 18px !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    background: #f8fafc !important;
+}
+
+.gi-modal-header h2 {
+    margin: 0 !important;
+    font-size: 18px !important;
+}
+
+.gi-modal-body {
+    height: calc(100% - 68px) !important;
+    background: #eef2f7 !important;
+}
+
+.gi-visor-pdf {
+    width: 100% !important;
+    height: 100% !important;
+    border: 0 !important;
+    display: block !important;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .gi-admin-page .widefat {
+        display: block !important;
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+    }
+}
+
+@media (max-width: 782px) {
+    .gi-admin-page h1 {
+        font-size: 25px !important;
+    }
+
+    .gi-card {
+        padding: 18px !important;
+        border-radius: 14px !important;
+    }
+
+    .gi-tabs {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+    }
+
+    .gi-tab-btn {
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    .gi-admin-page .form-table th,
+    .gi-admin-page .form-table td {
+        display: block !important;
+        width: 100% !important;
+        padding: 8px 0 !important;
+    }
+
+    .gi-menu-acciones,
+    .gi-menu-acciones > .button {
+        width: 100% !important;
+    }
+
+    .gi-menu-acciones-contenido {
+        position: static !important;
+        margin-top: 8px !important;
+        width: 100% !important;
+        box-shadow: none !important;
+    }
+
+    .gi-modal-visor {
+        padding: 10px !important;
+    }
+
+    .gi-modal-contenido {
+        width: 98vw !important;
+        height: 92vh !important;
+        border-radius: 12px !important;
+    }
+}
+
+/* =========================================================
+   FORMULARIOS LARGOS - BOTONES SIEMPRE VISIBLES
+   ========================================================= */
+
+/*
+   Este bloque mejora los formularios largos que aparecen dentro de
+   Administrar documentos, especialmente “Agregar tipo”, “Agregar documento”
+   y “Agregar archivos”.
+*/
+
+.gi-tabla-responsive,
+.gi-admin-page .gi-card {
+    overflow: visible !important;
+}
+
+.gi-admin-page #gi-tab-administrar-documentos .widefat,
+.gi-admin-page #gi-tab-administrar-documentos .widefat tbody,
+.gi-admin-page #gi-tab-administrar-documentos .widefat tr,
+.gi-admin-page #gi-tab-administrar-documentos .widefat td {
+    overflow: visible !important;
+}
+
+.gi-admin-page #gi-tab-administrar-documentos .gi-menu-acciones-contenido {
+    min-width: min(92vw, 520px) !important;
+    max-height: 78vh !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    padding: 14px !important;
+}
+
+.gi-admin-page #gi-tab-administrar-documentos td:nth-last-child(-n+2) .gi-menu-acciones-contenido,
+.gi-admin-page #gi-tab-administrar-documentos td:last-child .gi-menu-acciones-contenido {
+    left: auto !important;
+    right: 0 !important;
+}
+
+.gi-formulario-jerarquico,
+.gi-form-agregar-tipo,
+.gi-form-agregar-documento,
+.gi-form-agregar-archivos,
+.gi-form-agregar-archivo {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 360px !important;
+    max-width: 520px !important;
+    background: #ffffff !important;
+    border: 1px solid #dcdcde !important;
+    border-radius: 14px !important;
+    padding: 16px !important;
+    margin: 0 !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06) !important;
+}
+
+.gi-form-agregar-archivo label,
+.gi-form-agregar-tipo label,
+.gi-form-agregar-documento label,
+.gi-form-agregar-archivos label,
+.gi-formulario-jerarquico label {
+    margin-top: 6px !important;
+    color: #243771 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+.gi-form-agregar-archivo input[type="text"],
+.gi-form-agregar-archivo input[type="file"],
+.gi-form-agregar-tipo input[type="text"],
+.gi-form-agregar-tipo input[type="file"],
+.gi-form-agregar-documento input[type="text"],
+.gi-form-agregar-documento input[type="file"],
+.gi-form-agregar-archivos input[type="text"],
+.gi-form-agregar-archivos input[type="file"],
+.gi-formulario-jerarquico input[type="text"],
+.gi-formulario-jerarquico input[type="file"] {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.gi-form-agregar-archivo .button-primary,
+.gi-form-agregar-tipo .button-primary,
+.gi-form-agregar-documento .button-primary,
+.gi-form-agregar-archivos .button-primary,
+.gi-formulario-jerarquico .button-primary {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 30 !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    margin-top: 12px !important;
+    padding: 8px 16px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    font-weight: 800 !important;
+    background: #243771 !important;
+    border-color: #243771 !important;
+    box-shadow: 0 -8px 18px rgba(255, 255, 255, 0.96), 0 8px 18px rgba(36, 55, 113, 0.18) !important;
+}
+
+.gi-form-agregar-archivo .button-primary:hover,
+.gi-form-agregar-tipo .button-primary:hover,
+.gi-form-agregar-documento .button-primary:hover,
+.gi-form-agregar-archivos .button-primary:hover,
+.gi-formulario-jerarquico .button-primary:hover {
+    background: #243771 !important;
+    border-color: #243771 !important;
+}
+
+.gi-formulario-acciones,
+.gi-form-footer,
+.gi-botones-formulario {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 30 !important;
+    background: #ffffff !important;
+    border-top: 1px solid #dcdcde !important;
+    padding: 14px 0 4px !important;
+    margin-top: 18px !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+}
+
+.gi-formulario-acciones .button-primary,
+.gi-form-footer .button-primary,
+.gi-botones-formulario .button-primary {
+    min-width: 180px !important;
+    min-height: 40px !important;
+    font-weight: 800 !important;
+}
+
+.gi-formulario-acciones .button,
+.gi-form-footer .button,
+.gi-botones-formulario .button {
+    min-height: 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+@media (max-width: 782px) {
+    .gi-admin-page #gi-tab-administrar-documentos .gi-menu-acciones-contenido {
+        min-width: 100% !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow-y: visible !important;
+    }
+
+    .gi-formulario-jerarquico,
+    .gi-form-agregar-tipo,
+    .gi-form-agregar-documento,
+    .gi-form-agregar-archivos,
+    .gi-form-agregar-archivo {
+        min-width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+
+/* Select2 legible en permisos: categorías públicas y categorías permitidas */
+.gi-admin-page #gi-tab-permisos-usuarios .select2-container {
+  max-width: 680px !important;
+}
+.gi-admin-page #gi-tab-permisos-usuarios .select2-container--default .select2-selection--multiple {
+  min-height: 44px !important;
+  border: 1px solid #cfd6e4 !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  padding: 4px 8px !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03) !important;
+}
+.gi-admin-page #gi-tab-permisos-usuarios .select2-container--default.select2-container--focus .select2-selection--multiple {
+  border-color: #243771 !important;
+  box-shadow: 0 0 0 3px rgba(36, 55, 113, 0.16) !important;
+}
+.gi-admin-page #gi-tab-permisos-usuarios .select2-container--default .select2-selection--multiple .select2-selection__choice {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  min-height: 28px !important;
+  margin: 3px 5px 3px 0 !important;
+  padding: 3px 9px 3px 24px !important;
+  border: 1px solid #b9dff5 !important;
+  border-radius: 999px !important;
+  background: #eefaff !important;
+  color: #243771 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  max-width: 100% !important;
+}
+.gi-admin-page #gi-tab-permisos-usuarios .select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+  color: #243771 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  white-space: normal !important;
+}
+.gi-admin-page #gi-tab-permisos-usuarios .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+  color: #243771 !important;
+  border-right: 0 !important;
+  left: 7px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+.gi-admin-page #gi-tab-permisos-usuarios .select2-container--default .select2-search--inline .select2-search__field {
+  min-height: 28px !important;
+  margin-top: 4px !important;
+  color: #243771 !important;
+  font-size: 14px !important;
+}
+.gi-admin-page #gi-tab-permisos-usuarios .select2-dropdown {
+  border-color: #cfd6e4 !important;
+  color: #243771 !important;
+}
+.gi-admin-page #gi-tab-permisos-usuarios .select2-results__option {
+  color: #243771 !important;
+  padding: 8px 10px !important;
+}
+.gi-admin-page #gi-tab-permisos-usuarios .select2-results__option--highlighted {
+  background: #243771 !important;
+  color: #ffffff !important;
+}
+
+
+/* Pestaña admin: Archivos compartidos */
+.gi-admin-page .gi-tabla-compartidos td { vertical-align: top !important; }
+.gi-admin-page .gi-compartidos-usuarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gi-admin-page .gi-compartido-usuario-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid #d9ccfb;
+  border-radius: 999px;
+  background: #f5efff;
+  color: #243771;
+  font-weight: 700;
+}
+.gi-admin-page .gi-compartido-revocar-form { margin: 0; }
+.gi-admin-page .gi-compartido-usuario-chip .button-link-delete {
+  min-height: auto;
+  padding: 0;
+  color: #b42318;
+  font-weight: 800;
+  text-decoration: none;
+}
+.gi-admin-page .gi-compartido-usuario-chip .button-link-delete:hover { color: #7a271a; text-decoration: underline; }
+
+/* Feedback claro al guardar permisos/categorías públicas */
+.gi-admin-page .gi-guardando-inline {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px;
+  color: #243771;
+  font-weight: 700;
+}
+.gi-admin-page .gi-guardando-inline[hidden] {
+  display: none !important;
+}
+.gi-admin-page .gi-confirmacion-inline {
+  display: inline-flex;
+  align-items: center;
+  margin: 4px 0 12px;
+  padding: 8px 12px;
+  border: 1px solid #b7e4c7;
+  border-radius: 10px;
+  background: #f0fdf4;
+  color: #14603a;
+  font-weight: 700;
+}
+
+/* Panel intuitivo de archivos compartidos */
+.gi-admin-page .gi-compartidos-admin-card {
+  overflow: hidden;
+}
+.gi-admin-page .gi-compartidos-admin-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  margin: -4px -4px 20px;
+  padding: 22px 24px;
+  border: 1px solid #dbe7ff;
+  border-radius: 18px;
+  background: radial-gradient(circle at top right, rgba(185, 223, 245, .85), transparent 32%), linear-gradient(135deg, #f8fbff 0%, #ffffff 68%);
+  box-shadow: 0 14px 30px rgba(36, 55, 113, 0.08);
+}
+.gi-admin-page .gi-compartidos-admin-hero h2 {
+  margin: 4px 0 8px;
+  font-size: 28px;
+  color: #243771;
+}
+.gi-admin-page .gi-compartidos-admin-hero p {
+  max-width: 860px;
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.gi-admin-page .gi-compartidos-admin-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.gi-admin-page .gi-compartidos-admin-icono {
+  width: 54px;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #243771, #6d28d9);
+  font-size: 28px;
+  font-weight: 900;
+  box-shadow: 0 14px 24px rgba(36, 55, 113, .24);
+}
+.gi-admin-page .gi-compartidos-resumen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+}
+.gi-admin-page .gi-compartidos-resumen-card {
+  padding: 16px 18px;
+  border: 1px solid #dbe7ff;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(36, 55, 113, .06);
+}
+.gi-admin-page .gi-compartidos-resumen-card span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 800;
+}
+.gi-admin-page .gi-compartidos-resumen-card strong {
+  display: block;
+  margin-top: 6px;
+  color: #243771;
+  font-size: 30px;
+  line-height: 1;
+}
+.gi-admin-page .gi-compartidos-toolbar {
+  margin: 0 0 16px;
+}
+.gi-admin-page .gi-compartidos-toolbar label {
+  display: block;
+  margin: 0 0 7px;
+  color: #243771;
+  font-weight: 900;
+}
+.gi-admin-page .gi-compartidos-buscador-wrap {
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid #cfd6e4;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(16, 24, 40, .04);
+}
+.gi-admin-page .gi-compartidos-buscador-wrap input {
+  width: 100%;
+  min-height: 46px;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  color: #243771;
+  font-size: 14px;
+}
+.gi-admin-page .gi-compartidos-admin-lista {
+  display: grid;
+  gap: 14px;
+}
+.gi-admin-page .gi-compartido-admin-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, .9fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid #e5ebf6;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  box-shadow: 0 10px 24px rgba(16, 24, 40, .05);
+}
+.gi-admin-page .gi-compartido-admin-card:hover {
+  border-color: #b9dff5;
+  box-shadow: 0 16px 32px rgba(36, 55, 113, .09);
+}
+.gi-admin-page .gi-compartido-admin-main {
+  display: flex;
+  gap: 14px;
+  min-width: 0;
+}
+.gi-admin-page .gi-compartido-admin-fileicon {
+  width: 58px;
+  height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border-radius: 16px;
+  background: #eefaff;
+  color: #243771;
+  border: 1px solid #b9dff5;
+  font-size: 12px;
+  font-weight: 900;
+}
+.gi-admin-page .gi-compartido-admin-info,
+.gi-admin-page .gi-compartido-admin-titulo {
+  min-width: 0;
+}
+.gi-admin-page .gi-compartido-admin-titulo strong {
+  display: block;
+  color: #243771;
+  font-size: 16px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.gi-admin-page .gi-compartido-admin-titulo span {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 12px;
+}
+.gi-admin-page .gi-compartido-admin-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.gi-admin-page .gi-compartido-admin-meta span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  border: 1px solid #e2e8f0;
+}
+.gi-admin-page .gi-compartido-admin-usuarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gi-admin-page .gi-compartido-admin-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: stretch;
+}
+.gi-admin-page .gi-compartido-admin-acciones form {
+  margin: 0;
+}
+.gi-admin-page .gi-compartido-admin-acciones .button {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+.gi-admin-page .gi-compartido-copiar-link {
+  border-color: #243771 !important;
+  color: #243771 !important;
+  font-weight: 800 !important;
+  background: #fff !important;
+}
+.gi-admin-page .gi-compartido-copiar-link.gi-compartido-copiado {
+  border-color: #16a34a !important;
+  color: #14603a !important;
+  background: #f0fdf4 !important;
+}
+.gi-admin-page .gi-compartidos-empty-admin,
+.gi-admin-page .gi-compartidos-sin-resultados {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 180px;
+  padding: 28px;
+  border: 1px dashed #b9dff5;
+  border-radius: 18px;
+  background: #fbfdff;
+  color: #64748b;
+  text-align: center;
+}
+.gi-admin-page .gi-compartidos-sin-resultados[hidden] {
+  display: none !important;
+}
+.gi-admin-page .gi-compartidos-empty-admin strong {
+  color: #243771;
+  font-size: 18px;
+}
+.gi-admin-page .gi-compartidos-empty-admin span {
+  max-width: 560px;
+  line-height: 1.5;
+}
+.gi-admin-page .gi-compartidos-empty-icon {
+  width: 60px;
+  height: 60px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: #eefaff;
+  font-size: 28px;
+  border: 1px solid #b9dff5;
+}
+.gi-admin-page .gi-compartido-usuario-chip .button-link-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff1f2;
+  color: #b42318;
+  font-size: 15px;
+  line-height: 1;
+}
+.gi-admin-page .gi-compartido-usuario-chip .button-link-delete:hover {
+  background: #fee2e2;
+  text-decoration: none;
+}
+@media (max-width: 1180px) {
+  .gi-admin-page .gi-compartido-admin-card {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+  .gi-admin-page .gi-compartido-admin-acciones {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .gi-admin-page .gi-compartido-admin-acciones form,
+  .gi-admin-page .gi-compartido-admin-acciones .button {
+    width: auto;
+  }
+}
+@media (max-width: 782px) {
+  .gi-admin-page .gi-compartidos-admin-hero {
+    flex-direction: column;
+  }
+  .gi-admin-page .gi-compartidos-resumen-grid {
+    grid-template-columns: 1fr;
+  }
+  .gi-admin-page .gi-compartido-admin-main,
+  .gi-admin-page .gi-compartido-admin-acciones {
+    flex-direction: column;
+  }
+  .gi-admin-page .gi-compartido-admin-acciones form,
+  .gi-admin-page .gi-compartido-admin-acciones .button {
+    width: 100%;
+  }
+}
+
+/* Archivos compartidos agrupados por persona */
+.gi-admin-page .gi-compartidos-toolbar .description {
+  margin: 8px 0 0;
+  color: #64748b;
+}
+.gi-admin-page .gi-compartidos-usuarios-lista {
+  display: grid;
+  gap: 14px;
+}
+.gi-admin-page .gi-compartido-usuario-card {
+  overflow: hidden;
+  border: 1px solid #dce5f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(36, 55, 113, .06);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.gi-admin-page .gi-compartido-usuario-card:hover,
+.gi-admin-page .gi-compartido-usuario-card.gi-compartido-usuario-abierto {
+  border-color: #b9dff5;
+  box-shadow: 0 16px 34px rgba(36, 55, 113, .11);
+}
+.gi-admin-page .gi-compartido-usuario-card[hidden],
+.gi-admin-page .gi-compartido-archivo-card[hidden] {
+  display: none !important;
+}
+.gi-admin-page .gi-compartido-usuario-cabecera {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 14px;
+  align-items: center;
+  padding: 18px 20px;
+  border: 0;
+  background: linear-gradient(135deg, #fff 0%, #f8fbff 100%);
+  color: #243771;
+  text-align: left;
+  cursor: pointer;
+}
+.gi-admin-page .gi-compartido-usuario-cabecera:hover,
+.gi-admin-page .gi-compartido-usuario-cabecera:focus-visible {
+  background: linear-gradient(135deg, #f7fbff 0%, #f3f0ff 100%);
+}
+.gi-admin-page .gi-compartido-usuario-cabecera:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, .28);
+  outline-offset: -3px;
+}
+.gi-admin-page .gi-compartido-usuario-avatar {
+  width: 50px;
+  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #243771, #6d28d9);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  box-shadow: 0 9px 20px rgba(36, 55, 113, .22);
+}
+.gi-admin-page .gi-compartido-usuario-identidad {
+  min-width: 0;
+}
+.gi-admin-page .gi-compartido-usuario-identidad strong,
+.gi-admin-page .gi-compartido-usuario-identidad small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.gi-admin-page .gi-compartido-usuario-identidad strong {
+  font-size: 16px;
+  line-height: 1.35;
+}
+.gi-admin-page .gi-compartido-usuario-identidad small {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 12px;
+}
+.gi-admin-page .gi-compartido-usuario-conteo {
+  padding: 6px 11px;
+  border: 1px solid #d9ccfb;
+  border-radius: 999px;
+  background: #f5efff;
+  color: #5b21b6;
+  font-size: 12px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+.gi-admin-page .gi-compartido-usuario-caret {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #243771;
+  border-bottom: 2px solid #243771;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform .2s ease;
+}
+.gi-admin-page .gi-compartido-usuario-cabecera[aria-expanded="true"] .gi-compartido-usuario-caret {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+.gi-admin-page .gi-compartido-usuario-panel {
+  border-top: 1px solid #e5ebf6;
+  background: #fbfdff;
+}
+.gi-admin-page .gi-compartido-usuario-panel[hidden] {
+  display: none !important;
+}
+.gi-admin-page .gi-compartido-usuario-archivos {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+}
+.gi-admin-page .gi-compartido-archivo-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px;
+  border: 1px solid #e3eaf4;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(16, 24, 40, .035);
+}
+.gi-admin-page .gi-compartido-archivo-resumen {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.gi-admin-page .gi-compartido-archivo-textos {
+  min-width: 0;
+}
+.gi-admin-page .gi-compartido-archivo-textos strong,
+.gi-admin-page .gi-compartido-archivo-textos span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.gi-admin-page .gi-compartido-archivo-textos strong {
+  color: #243771;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.gi-admin-page .gi-compartido-archivo-textos span {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 12px;
+}
+.gi-admin-page .gi-compartido-archivo-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.gi-admin-page .gi-compartido-archivo-acciones form,
+.gi-admin-page .gi-compartido-usuario-pie form {
+  margin: 0;
+}
+.gi-admin-page .gi-compartido-revocar-archivo {
+  border-color: #f5b7b1 !important;
+  background: #fff !important;
+  color: #b42318 !important;
+  font-weight: 800 !important;
+}
+.gi-admin-page .gi-compartido-revocar-archivo:hover {
+  border-color: #b42318 !important;
+  background: #fff5f5 !important;
+}
+.gi-admin-page .gi-compartido-usuario-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 18px;
+  border-top: 1px solid #e5ebf6;
+  background: #f8fafc;
+}
+.gi-admin-page .gi-compartido-usuario-pie p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+.gi-admin-page .gi-compartidos-sin-resultados strong,
+.gi-admin-page .gi-compartidos-sin-resultados span {
+  display: block;
+}
+.gi-admin-page .gi-compartidos-sin-resultados strong {
+  color: #243771;
+  font-size: 17px;
+}
+.gi-admin-page .gi-compartidos-sin-resultados span {
+  margin-top: 5px;
+}
+
+/* Confirmación visual para revocar comparticiones */
+.gi-confirmacion-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(15, 23, 42, .62);
+  backdrop-filter: blur(5px);
+}
+.gi-confirmacion-modal.gi-confirmacion-visible {
+  display: flex;
+}
+.gi-confirmacion-modal-panel {
+  position: relative;
+  width: min(100%, 470px);
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, .75);
+  border-radius: 22px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 28px 70px rgba(15, 23, 42, .3);
+  animation: gdConfirmacionEntrada .18s ease-out;
+}
+@keyframes gdConfirmacionEntrada {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.gi-confirmacion-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #64748b;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+.gi-confirmacion-cerrar:hover {
+  background: #f1f5f9;
+  color: #243771;
+}
+.gi-confirmacion-icono {
+  width: 62px;
+  height: 62px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: #fff1f2;
+  color: #b42318;
+  border: 1px solid #fecdd3;
+  font-size: 30px;
+  font-weight: 900;
+}
+.gi-confirmacion-modal-panel h3 {
+  margin: 17px 0 8px;
+  color: #243771;
+  font-size: 22px;
+}
+.gi-confirmacion-modal-panel p {
+  margin: 0 auto;
+  max-width: 390px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.gi-confirmacion-acciones {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+.gi-confirmacion-acciones .button {
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+.gi-confirmacion-no {
+  border-color: #cbd5e1 !important;
+  background: #fff !important;
+  color: #334155 !important;
+}
+.gi-confirmacion-si {
+  border-color: #b42318 !important;
+  background: #b42318 !important;
+  color: #fff !important;
+}
+.gi-confirmacion-si:hover {
+  border-color: #8f1c13 !important;
+  background: #8f1c13 !important;
+}
+@media (max-width: 782px) {
+  .gi-admin-page .gi-compartido-usuario-cabecera {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .gi-admin-page .gi-compartido-usuario-conteo {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .gi-admin-page .gi-compartido-usuario-caret {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .gi-admin-page .gi-compartido-archivo-card,
+  .gi-admin-page .gi-compartido-usuario-pie {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .gi-admin-page .gi-compartido-archivo-acciones {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .gi-admin-page .gi-compartido-archivo-acciones,
+  .gi-confirmacion-acciones {
+    flex-direction: column;
+  }
+  .gi-admin-page .gi-compartido-archivo-acciones .button,
+  .gi-admin-page .gi-compartido-archivo-acciones form,
+  .gi-confirmacion-acciones .button {
+    width: 100%;
+  }
+}
+
+/* Confirmación doble para eliminaciones documentales del administrador. */
+.gi-permisos-buscador {
+  margin: 4px 0 18px;
+  padding: 16px;
+  border: 1px solid #d8e4f4;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+.gi-permisos-buscador > label { display: block; margin-bottom: 8px; color: #1f2f67; font-weight: 700; }
+.gi-permisos-buscador-campo { display: flex; align-items: center; gap: 8px; max-width: 680px; }
+.gi-permisos-buscador-campo .dashicons { color: #64748b; }
+.gi-permisos-buscador-campo input[type="search"] { flex: 1; min-height: 40px; border-radius: 9px; }
+.gi-permisos-buscador .description { margin: 8px 0 0; }
+.gi-permisos-sin-resultados { margin: 16px 0 0; padding: 18px; border-radius: 10px; background: #fff7ed; color: #9a3412; text-align: center; font-weight: 700; }
+@media (max-width: 600px) {
+  .gi-permisos-buscador-campo { align-items: stretch; flex-wrap: wrap; }
+  .gi-permisos-buscador-campo input[type="search"] { flex-basis: calc(100% - 36px); }
+}
+
+/* Confirmación doble para eliminaciones documentales del administrador. */
+.gi-upload-progress {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: #eff6ff;
+}
+.gi-upload-progress-info { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #1f2f67; }
+.gi-upload-progress-info span { font-weight: 800; }
+.gi-upload-progress-track { height: 10px; margin-top: 10px; overflow: hidden; border-radius: 999px; background: #dbeafe; }
+.gi-upload-progress-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: #0754c9; transition: width .15s ease; }
+.gi-upload-progress-message { margin: 8px 0 0; color: #475467; font-size: 12px; }
+.gi-upload-progress-error { border-color: #fecaca; background: #fef2f2; }
+.gi-upload-progress-error .gi-upload-progress-track span { background: #b42318; }
+.gi-upload-progress-error .gi-upload-progress-message,
+.gi-upload-progress-error .gi-upload-progress-info { color: #b42318; }
+.gi-upload-progress-ok { border-color: #bbf7d0; background: #f0fdf4; }
+.gi-upload-progress-ok .gi-upload-progress-track span { background: #16803c; }
+.gi-upload-enviando button[type="submit"] { pointer-events: none; opacity: .65; }
+
+/* Confirmación doble para eliminaciones documentales del administrador. */
+.gi-eliminar-confirmacion {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, .66);
+  backdrop-filter: blur(3px);
+}
+.gi-eliminar-confirmacion.gi-eliminar-confirmacion-visible { display: flex; }
+.gi-eliminar-confirmacion-panel {
+  width: min(100%, 480px);
+  padding: 32px;
+  border: 1px solid #fecaca;
+  border-radius: 20px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 28px 70px rgba(15, 23, 42, .3);
+  animation: gd-confirmacion-entrada .18s ease-out;
+}
+.gi-eliminar-confirmacion-icono {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #fef2f2;
+  color: #b42318;
+  font-size: 32px;
+  font-weight: 800;
+}
+.gi-eliminar-confirmacion-paso {
+  margin: 0 0 8px;
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.gi-eliminar-confirmacion-panel h2 {
+  margin: 0 0 12px;
+  color: #1f2f67;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.gi-eliminar-confirmacion-texto {
+  margin: 0;
+  color: #667085;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.gi-eliminar-confirmacion-acciones {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+.gi-eliminar-confirmacion-acciones .button {
+  min-height: 42px;
+  padding: 5px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.gi-eliminar-confirmacion-si {
+  border-color: #b42318 !important;
+  background: #b42318 !important;
+  color: #fff !important;
+}
+.gi-eliminar-confirmacion-si:hover,
+.gi-eliminar-confirmacion-si:focus {
+  border-color: #8f1c13 !important;
+  background: #8f1c13 !important;
+}
+@keyframes gd-confirmacion-entrada {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 480px) {
+  .gi-eliminar-confirmacion-panel { padding: 26px 20px; }
+  .gi-eliminar-confirmacion-acciones { flex-direction: column-reverse; }
+  .gi-eliminar-confirmacion-acciones .button { width: 100%; }
+}
