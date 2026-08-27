@@ -280,7 +280,18 @@
 .gi-front-modal-head h2 { margin: 0; font-size: 16px; font-weight: 600; color: #fff; }
 .gi-front-modal-x { background: transparent !important; border: 0 !important; color: #fff !important; font-size: 26px; line-height: 1; cursor: pointer; padding: 0 4px; }
 .gi-front-modal-x:hover { opacity: .8; }
-.gi-front-modal-body { padding: 20px 22px; overflow-y: auto; }
+.gi-front-modal-body {
+  padding: 20px 22px; overflow-y: auto;
+}
+
+/* El ajuste se limita al modal de la pantalla del suscriptor. */
+.gi-front-modal-suscriptor { overflow: hidden; }
+.gi-front-modal-suscriptor .gi-front-modal-panel { max-height: calc(100vh - 48px); }
+.gi-front-modal-suscriptor .gi-front-modal-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: scroll;
+  overscroll-behavior: contain; scrollbar-gutter: stable;
+  touch-action: pan-y;
+}
 
 .gi-front-buscar { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .gi-front-buscar label { font-size: 14px; color: #243771; }
@@ -400,7 +411,8 @@
 .gi-front-btn-cerrar { background: #fff; border: 1px solid #c4c9d2; color: #243771; border-radius: 6px; padding: 8px 22px; cursor: pointer; font-weight: 600; }
 .gi-front-btn-cerrar:hover { background: #f7fcff; }
 
-body.gi-front-bloqueado { overflow: hidden; }
+html.gi-front-bloqueado,
+body.gi-front-bloqueado { overflow: hidden !important; overscroll-behavior: none; }
 
 @media (max-width: 720px) {
   .gi-front-card-sub { flex-basis: 100%; }
@@ -776,7 +788,7 @@ body.gi-front-bloqueado { overflow: hidden; }
    VISOR DE PDF (rediseño profesional)
    ========================================================= */
 .gi-visor {
-  position: fixed; inset: 0; z-index: 160000;
+  position: fixed; inset: 0; z-index: 2147483500;
   display: none; align-items: center; justify-content: center;
   padding: 24px; background: rgba(11, 18, 38, .78);
 }
@@ -904,6 +916,13 @@ body.gi-front-bloqueado { overflow: hidden; }
   background: var(--gif-gris-claro, #f7fcff);
 }
 .gi-front-form-tipos[hidden] { display: none; }
+
+.gi-front-seleccionar-todos {
+  display: inline-flex; align-items: center; gap: 9px; margin-top: 10px;
+  color: var(--gif-texto, #243771); font-size: 13px; font-weight: 700;
+  cursor: pointer;
+}
+.gi-front-seleccionar-todos input { margin: 0; }
 
 .gi-front-tipos-lista {
   list-style: none; margin: 12px 0; padding: 0;
