@@ -279,6 +279,11 @@ function gi_render_estructura_documental($arbol, $opciones = array()) {
                                                         Solo aparecen los tipos que este departamento todavía no tiene.
                                                     </p>
 
+                                                    <label class="gi-front-seleccionar-todos">
+                                                        <input type="checkbox" data-gi-seleccionar-todos>
+                                                        <span>Seleccionar todos</span>
+                                                    </label>
+
                                                     <ul class="gi-front-tipos-lista">
                                                         <?php foreach ($gi_tipos_disponibles as $gi_ct) : ?>
                                                             <li>

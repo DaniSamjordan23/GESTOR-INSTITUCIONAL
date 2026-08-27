@@ -355,7 +355,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 2500);
     }
 
-    portal.addEventListener('click', function (evento) {
+    // Se escucha en document porque al abrir una subdirección su modal se
+    // mueve fuera de #gi-front. Un listener en `portal` deja de recibir el clic
+    // del icono PDF en ese momento.
+    document.addEventListener('click', function (evento) {
         var btnVer = evento.target.closest('[data-gi-visor]');
         if (btnVer) {
             evento.preventDefault();
@@ -370,6 +373,34 @@ document.addEventListener('DOMContentLoaded', function () {
         if (evento.target.closest('.gi-front-visor-cerrar')) {
             evento.preventDefault();
             cerrarVisor();
+        }
+    });
+
+    // Seleccionar o deseleccionar de una vez todos los tipos disponibles. La
+    // delegación también funciona después de mover el modal fuera del portal.
+    document.addEventListener('change', function (evento) {
+        var seleccionarTodos = evento.target.closest('[data-gi-seleccionar-todos]');
+        if (seleccionarTodos) {
+            var formulario = seleccionarTodos.closest('.gi-front-form-tipos');
+            if (!formulario) { return; }
+            Array.prototype.forEach.call(
+                formulario.querySelectorAll('input[name="tipos_seleccionados[]"]'),
+                function (casilla) { casilla.checked = seleccionarTodos.checked; }
+            );
+            seleccionarTodos.indeterminate = false;
+            return;
+        }
+
+        if (evento.target.matches('input[name="tipos_seleccionados[]"]')) {
+            var formularioTipos = evento.target.closest('.gi-front-form-tipos');
+            if (!formularioTipos) { return; }
+            var disponibles = formularioTipos.querySelectorAll('input[name="tipos_seleccionados[]"]');
+            var marcados = formularioTipos.querySelectorAll('input[name="tipos_seleccionados[]"]:checked');
+            var controlTodos = formularioTipos.querySelector('[data-gi-seleccionar-todos]');
+            if (controlTodos) {
+                controlTodos.checked = disponibles.length > 0 && marcados.length === disponibles.length;
+                controlTodos.indeterminate = marcados.length > 0 && marcados.length < disponibles.length;
+            }
         }
     });
 

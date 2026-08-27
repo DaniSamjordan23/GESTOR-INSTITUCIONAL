@@ -917,6 +917,13 @@ body.gi-front-bloqueado { overflow: hidden !important; overscroll-behavior: none
 }
 .gi-front-form-tipos[hidden] { display: none; }
 
+.gi-front-seleccionar-todos {
+  display: inline-flex; align-items: center; gap: 9px; margin-top: 10px;
+  color: var(--gif-texto, #243771); font-size: 13px; font-weight: 700;
+  cursor: pointer;
+}
+.gi-front-seleccionar-todos input { margin: 0; }
+
 .gi-front-tipos-lista {
   list-style: none; margin: 12px 0; padding: 0;
   max-height: 260px; overflow-y: auto;
